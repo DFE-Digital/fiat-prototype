@@ -1,0 +1,20 @@
+{# Last breadcrumb matches the selected tab #}
+{% set tabLabels = { "schools": "Schools", "people": "Contacts" } %}
+
+{{ govukBreadcrumbs({
+    classes: "breadcrumbs-171804 govuk-!-margin-0",
+    items: [
+    {
+        text: "Home",
+        href: "#"
+    },
+    {
+        text: pageTitle,
+        href: "#"
+    },
+    {
+        text: tabLabels[navActive] or (navActive | capitalize),
+        href: "#"
+    }
+    ]
+}) }}
