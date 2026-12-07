@@ -7,7 +7,7 @@
     actions: {
         items: [
         {
-            href: "#",
+            href: "/la-2026/la-ideas/pages/edit-dcs",
             text: "Change",
             visuallyHiddenText: "director of children's services"
         }
@@ -20,7 +20,7 @@
             text: "Name"
         },
         value: {
-            text: "Catherine Ashworth"
+            text: data['dcsName'] | default("Catherine Ashworth")
         }
     },
     {
@@ -28,7 +28,7 @@
             text: "Email address"
         },
         value: {
-            html: "<a href='mailto:catherine.ashworth@leeds.gov.uk' class='govuk-link'>catherine.ashworth@leeds.gov.uk</a>"
+            html: "<a href='mailto:" + (data['dcsEmail'] | default("catherine.ashworth@leeds.gov.uk")) + "' class='govuk-link'>" + (data['dcsEmail'] | default("catherine.ashworth@leeds.gov.uk")) + "</a>"
         }
     }
     ]

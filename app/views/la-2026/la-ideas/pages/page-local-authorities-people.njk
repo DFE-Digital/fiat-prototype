@@ -14,6 +14,18 @@
 {# Custom block for the main content area of an LA page #}
 {% block laContent %}
 
+  {# Success banner, shown when arriving from the change page #}
+  {% if uriLastPart == "edit-dcs" %}
+    {% set successHtml %}
+      <h3 class="govuk-notification-banner__heading">Director of children's services updated</h3>
+      <p class="govuk-body">{{ data['dcsName'] | default("Catherine Ashworth") }} is now listed as the director of children's services.</p>
+    {% endset %}
+    {{ govukNotificationBanner({
+      type: "success",
+      html: successHtml
+    }) }}
+  {% endif %}
+
   <h2 class="govuk-heading-l">
       Contacts
   </h2>

@@ -1,0 +1,80 @@
+{% extends "/la-2026/la-ideas/layouts/la_main.njk" %}
+
+{% set pageTitle = "Change director of children's services" %}
+
+{# No breadcrumbs or tabs on a form page, just a back link #}
+{% block beforeContent %}
+  <div class="govuk-width-container">
+    {{ govukBackLink({
+      text: "Back",
+      href: "/la-2026/la-ideas/pages/page-local-authorities-people"
+    }) }}
+  </div>
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form action="/la-2026/la-ideas/pages/page-local-authorities-people" method="post" novalidate>
+
+      <span class="govuk-caption-l">Leeds city council</span>
+
+      {% call govukFieldset({
+        legend: {
+          text: "Change director of children's services",
+          classes: "govuk-fieldset__legend--l",
+          isPageHeading: true
+        }
+      }) %}
+
+        {{ govukInput({
+          label: {
+            text: "Full name",
+            classes: "govuk-label--m"
+          },
+          id: "dcs-name",
+          name: "dcsName",
+          classes: "govuk-!-width-two-thirds",
+          autocomplete: "name",
+          spellcheck: false,
+          value: data['dcsName'] | default("Catherine Ashworth")
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Email address",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "For example, name@leeds.gov.uk"
+          },
+          id: "dcs-email",
+          name: "dcsEmail",
+          type: "email",
+          classes: "govuk-!-width-two-thirds",
+          autocomplete: "email",
+          spellcheck: false,
+          value: data['dcsEmail'] | default("catherine.ashworth@leeds.gov.uk")
+        }) }}
+
+      {% endcall %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Save changes"
+        }) }}
+        <a class="govuk-link" href="/la-2026/la-ideas/pages/page-local-authorities-people">Cancel</a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block footer %}
+  {% include "/la-2026/la-mvp/parts/rsd-footer.njk" %}
+{% endblock %}
