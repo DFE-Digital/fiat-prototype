@@ -1,31 +1,29 @@
 {% extends "/la-2026/la-ideas/layouts/la_main.njk" %}
 
-{% set pageTitle = "Change regions group local authority lead" %}
+{% set pageTitle = "Leeds City Council" %}
+{% set pageHeading = pageTitle %}
+{% set pageCaption = "Local authority" %}
 
-{# No breadcrumbs or tabs on a form page, just a back link #}
-{% block beforeContent %}
-  <div class="govuk-width-container">
-    {{ govukBackLink({
-      text: "Back",
-      href: "/la-2026/la-ideas/pages/page-local-authorities-people"
-    }) }}
-  </div>
-{% endblock %}
+{# Keep the LA header with the Contacts tab selected #}
+{% set navActive = "people" %}
 
 {% block content %}
+
+{{ govukBackLink({
+  text: "Back",
+  href: "/la-2026/la-ideas/pages/page-local-authorities-people"
+}) }}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     <form action="/la-2026/la-ideas/pages/page-local-authorities-people" method="post" novalidate>
 
-      <span class="govuk-caption-l">Leeds city council</span>
-
       {% call govukFieldset({
         legend: {
           text: "Change regions group local authority lead",
           classes: "govuk-fieldset__legend--l",
-          isPageHeading: true
+          isPageHeading: false
         }
       }) %}
 
