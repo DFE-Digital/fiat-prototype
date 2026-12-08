@@ -1,0 +1,17 @@
+{# Contacts sub navigation. A "Local authority" item can be added later, for example:
+  {
+    text: 'Local authority',
+    href: '/la-2026/la-ideas/pages/page-local-authorities-contacts-la',
+    active: true if subNavActive == "contacts-la"
+  }
+#}
+{{ mojSubNavigation({
+  label: 'Contacts sub navigation',
+  items: [
+    {
+      text: 'In DfE',
+      href: '/la-2026/la-ideas/pages/page-local-authorities-people',
+      active: true if subNavActive == "contacts-dfe"
+    }
+  ]
+}) }}

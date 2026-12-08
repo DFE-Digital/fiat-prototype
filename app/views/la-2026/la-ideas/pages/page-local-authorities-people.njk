@@ -39,8 +39,12 @@
       Contacts
   </h2>
 
-  {# Contacts in DfE #}
-  {% set dfeContactsHtml %}
+  {# Sub navigation for contacts #}
+  {% set subNavActive = "contacts-dfe" %}
+  {% include "/la-2026/la-ideas/parts/contacts-sub_nav.njk" %}
+
+  <h3 class="govuk-heading-m">Contacts in DfE</h3>
+
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -78,26 +82,6 @@
 
     </div>
   </div>
-  {% endset %}
-
-  {# Contacts tabs. "Local authority" may be added later, for example:
-    {
-      label: "Local authority",
-      id: "contacts-la",
-      panel: { html: laContactsHtml }
-    }
-  #}
-  {{ govukTabs({
-    items: [
-      {
-        label: "In DfE",
-        id: "contacts-dfe",
-        panel: {
-          html: dfeContactsHtml
-        }
-      }
-    ]
-  }) }}
 
   <hr class="govuk-section-break govuk-section-break--m">
 
