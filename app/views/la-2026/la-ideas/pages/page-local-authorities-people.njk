@@ -39,6 +39,8 @@
       Contacts
   </h2>
 
+  {# Contacts in DfE #}
+  {% set dfeContactsHtml %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -76,6 +78,26 @@
 
     </div>
   </div>
+  {% endset %}
+
+  {# Contacts tabs. "Local authority" may be added later, for example:
+    {
+      label: "Local authority",
+      id: "contacts-la",
+      panel: { html: laContactsHtml }
+    }
+  #}
+  {{ govukTabs({
+    items: [
+      {
+        label: "In DfE",
+        id: "contacts-dfe",
+        panel: {
+          html: dfeContactsHtml
+        }
+      }
+    ]
+  }) }}
 
   <hr class="govuk-section-break govuk-section-break--m">
 
