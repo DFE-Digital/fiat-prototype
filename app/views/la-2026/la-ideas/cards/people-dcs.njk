@@ -1,15 +1,15 @@
-{# Director of children's services #}
+{# Regions group local authority lead #}
 {{ govukSummaryList({
     card: {
     title: {
-        text: "Director of children's services"
+        text: "Regions group local authority lead"
     },
     actions: {
         items: [
         {
-            href: "/la-2026/la-ideas/pages/edit-dcs",
+            href: "/la-2026/la-ideas/pages/edit-rgla",
             text: "Change",
-            visuallyHiddenText: "director of children's services"
+            visuallyHiddenText: "regions group local authority lead"
         }
         ]
     }
@@ -20,7 +20,7 @@
             text: "Name"
         },
         value: {
-            text: data['dcsName'] | default("Catherine Ashworth")
+            text: data['rglaName'] | default("Catherine Ashworth")
         }
     },
     {
@@ -28,7 +28,7 @@
             text: "Email address"
         },
         value: {
-            html: "<a href='mailto:" + (data['dcsEmail'] | default("catherine.ashworth@leeds.gov.uk")) + "' class='govuk-link'>" + (data['dcsEmail'] | default("catherine.ashworth@leeds.gov.uk")) + "</a>"
+            html: "<a href='mailto:" + (data['rglaEmail'] | default("catherine.ashworth@education.gov.uk")) + "' class='govuk-link'>" + (data['rglaEmail'] | default("catherine.ashworth@education.gov.uk")) + "</a>"
         }
     }
     ]

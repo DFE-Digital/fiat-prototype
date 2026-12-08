@@ -15,10 +15,10 @@
 {% block laContent %}
 
   {# Success banner, shown when arriving from the change page #}
-  {% if uriLastPart == "edit-dcs" %}
+  {% if uriLastPart == "edit-rgla" %}
     {% set successHtml %}
-      <h3 class="govuk-notification-banner__heading">Director of children's services updated</h3>
-      <p class="govuk-body">{{ data['dcsName'] | default("Catherine Ashworth") }} is now listed as the director of children's services.</p>
+      <h3 class="govuk-notification-banner__heading">Regions group local authority lead updated</h3>
+      <p class="govuk-body">{{ data['rglaName'] | default("Catherine Ashworth") }} is now listed as the regions group local authority lead.</p>
     {% endset %}
     {{ govukNotificationBanner({
       type: "success",
@@ -33,7 +33,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      {# Directors of children's services #}
+      {# Regions group local authority lead #}
       {% include "/la-2026/la-ideas/cards/people-dcs.njk" %}
 
     </div>

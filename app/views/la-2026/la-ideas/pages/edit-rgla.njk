@@ -1,6 +1,6 @@
 {% extends "/la-2026/la-ideas/layouts/la_main.njk" %}
 
-{% set pageTitle = "Change director of children's services" %}
+{% set pageTitle = "Change regions group local authority lead" %}
 
 {# No breadcrumbs or tabs on a form page, just a back link #}
 {% block beforeContent %}
@@ -23,7 +23,7 @@
 
       {% call govukFieldset({
         legend: {
-          text: "Change director of children's services",
+          text: "Change regions group local authority lead",
           classes: "govuk-fieldset__legend--l",
           isPageHeading: true
         }
@@ -34,12 +34,12 @@
             text: "Full name",
             classes: "govuk-label--m"
           },
-          id: "dcs-name",
-          name: "dcsName",
+          id: "rgla-name",
+          name: "rglaName",
           classes: "govuk-!-width-two-thirds",
           autocomplete: "name",
           spellcheck: false,
-          value: data['dcsName'] | default("Catherine Ashworth")
+          value: data['rglaName'] | default("Catherine Ashworth")
         }) }}
 
         {{ govukInput({
@@ -48,15 +48,15 @@
             classes: "govuk-label--m"
           },
           hint: {
-            text: "For example, name@leeds.gov.uk"
+            text: "For example, name@education.gov.uk"
           },
-          id: "dcs-email",
-          name: "dcsEmail",
+          id: "rgla-email",
+          name: "rglaEmail",
           type: "email",
           classes: "govuk-!-width-two-thirds",
           autocomplete: "email",
           spellcheck: false,
-          value: data['dcsEmail'] | default("catherine.ashworth@leeds.gov.uk")
+          value: data['rglaEmail'] | default("catherine.ashworth@education.gov.uk")
         }) }}
 
       {% endcall %}
