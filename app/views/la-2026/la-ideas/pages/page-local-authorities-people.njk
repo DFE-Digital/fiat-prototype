@@ -25,10 +25,14 @@
         <p class="govuk-body">{{ data['rglaName'] | default("Catherine Ashworth") }} is now listed as the regions group local authority lead.</p>
       {% endif %}
     {% endset %}
-    {{ govukNotificationBanner({
-      type: "success",
-      html: successHtml
-    }) }}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukNotificationBanner({
+          type: "success",
+          html: successHtml
+        }) }}
+      </div>
+    </div>
   {% endif %}
 
   <h2 class="govuk-heading-l">
