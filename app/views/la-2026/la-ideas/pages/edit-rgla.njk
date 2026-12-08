@@ -15,6 +15,10 @@
 {% set errorList = [] %}
 {% if errors.name %}{% set errorList = (errorList.push({ text: errors.name, href: "#rgla-name" }), errorList) %}{% endif %}
 {% if errors.email %}{% set errorList = (errorList.push({ text: errors.email, href: "#rgla-email" }), errorList) %}{% endif %}
+{# Unchanged details: one summary item, both fields marked #}
+{% if errors.unchanged %}{% set errorList = (errorList.push({ text: errors.unchanged, href: "#rgla-name" }), errorList) %}{% endif %}
+{% set nameError = errors.name or errors.unchanged %}
+{% set emailError = errors.email or errors.unchanged %}
 
 {{ govukBackLink({
   text: "Back",
@@ -48,7 +52,7 @@
           },
           id: "rgla-name",
           name: "newRglaName",
-          errorMessage: { text: errors.name } if errors.name else false,
+          errorMessage: { text: nameError } if nameError else false,
           classes: "govuk-!-width-two-thirds",
           autocomplete: "name",
           spellcheck: false,
@@ -65,7 +69,7 @@
           },
           id: "rgla-email",
           name: "newRglaEmail",
-          errorMessage: { text: errors.email } if errors.email else false,
+          errorMessage: { text: emailError } if emailError else false,
           type: "email",
           classes: "govuk-!-width-two-thirds",
           autocomplete: "email",

@@ -51,7 +51,7 @@ router.post('/la-2026/la-ideas/pages/edit-rgla', (req, res) => {
   if (!errors.name && !errors.email &&
       newName === currentName.trim() &&
       newEmail.toLowerCase() === currentEmail.trim().toLowerCase()) {
-    errors.name = 'Change the name or email address, or select cancel if you do not need to make a change'
+    errors.unchanged = 'Change the name or email address, or select cancel if you do not need to make a change'
   }
 
   if (Object.keys(errors).length) {
