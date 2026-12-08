@@ -9,6 +9,10 @@
 
 {% block content %}
 
+{# Error state when the details have not been changed #}
+{% set unchangedError = "error=unchanged" in currentURL %}
+{% set errorText = "Change the name or email address, or select cancel if you do not need to make a change" %}
+
 {{ govukBackLink({
   text: "Back",
   href: "/la-2026/la-ideas/pages/page-local-authorities-people"
@@ -17,7 +21,19 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <form action="/la-2026/la-ideas/pages/page-local-authorities-people" method="post" novalidate>
+    {% if unchangedError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: errorText,
+            href: "#rgla-name"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <form action="/la-2026/la-ideas/pages/edit-rgla" method="post" novalidate>
 
       {% call govukFieldset({
         legend: {
@@ -33,11 +49,12 @@
             classes: "govuk-label--m"
           },
           id: "rgla-name",
-          name: "rglaName",
+          name: "newRglaName",
+          errorMessage: { text: errorText } if unchangedError else false,
           classes: "govuk-!-width-two-thirds",
           autocomplete: "name",
           spellcheck: false,
-          value: "" if data['rglaAction'] == "delete" else (data['rglaName'] | default("Catherine Ashworth"))
+          value: data['newRglaName'] if unchangedError else ("" if data['rglaAction'] == "delete" else (data['rglaName'] | default("Catherine Ashworth")))
         }) }}
 
         {{ govukInput({
@@ -49,21 +66,19 @@
             text: "For example, name@education.gov.uk"
           },
           id: "rgla-email",
-          name: "rglaEmail",
+          name: "newRglaEmail",
           type: "email",
           classes: "govuk-!-width-two-thirds",
           autocomplete: "email",
           spellcheck: false,
-          value: "" if data['rglaAction'] == "delete" else (data['rglaEmail'] | default("catherine.ashworth@education.gov.uk"))
+          value: data['newRglaEmail'] if unchangedError else ("" if data['rglaAction'] == "delete" else (data['rglaEmail'] | default("catherine.ashworth@education.gov.uk")))
         }) }}
 
       {% endcall %}
 
       <div class="govuk-button-group">
         {{ govukButton({
-          text: "Save changes",
-          name: "rglaAction",
-          value: "save"
+          text: "Save changes"
         }) }}
         <a class="govuk-link" href="/la-2026/la-ideas/pages/page-local-authorities-people">Cancel</a>
       </div>

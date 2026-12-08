@@ -26,5 +26,22 @@ router.use('/', (req, res, next) => {
   next();
 });
 
+// LA record ideas: change regions group local authority lead
+// Shows an error if the details have not been changed
+router.post('/la-2026/la-ideas/pages/edit-rgla', (req, res) => {
+  const data = req.session.data
+  const deleted = data.rglaAction === 'delete'
+  const currentName = deleted ? '' : (data.rglaName ?? 'Catherine Ashworth')
+  const currentEmail = deleted ? '' : (data.rglaEmail ?? 'catherine.ashworth@education.gov.uk')
+  const newName = (data.newRglaName ?? '').trim()
+  const newEmail = (data.newRglaEmail ?? '').trim()
 
+  if (newName === currentName.trim() && newEmail.toLowerCase() === currentEmail.trim().toLowerCase()) {
+    return res.redirect('/la-2026/la-ideas/pages/edit-rgla?error=unchanged')
+  }
 
+  data.rglaName = newName
+  data.rglaEmail = newEmail
+  data.rglaAction = 'save'
+  res.redirect('/la-2026/la-ideas/pages/page-local-authorities-people?updated=rgla')
+})
