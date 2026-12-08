@@ -27,7 +27,8 @@ router.use('/', (req, res, next) => {
 });
 
 // LA record ideas: change regions group local authority lead
-// Shows an error if the details have not been changed
+// Validates the name and email address (GOV.UK names and email address patterns),
+// and shows an error if the details have not been changed
 router.post('/la-2026/la-ideas/pages/edit-rgla', (req, res) => {
   const data = req.session.data
   const deleted = data.rglaAction === 'delete'
@@ -35,11 +36,30 @@ router.post('/la-2026/la-ideas/pages/edit-rgla', (req, res) => {
   const currentEmail = deleted ? '' : (data.rglaEmail ?? 'catherine.ashworth@education.gov.uk')
   const newName = (data.newRglaName ?? '').trim()
   const newEmail = (data.newRglaEmail ?? '').trim()
+  const errors = {}
 
-  if (newName === currentName.trim() && newEmail.toLowerCase() === currentEmail.trim().toLowerCase()) {
-    return res.redirect('/la-2026/la-ideas/pages/edit-rgla?error=unchanged')
+  if (!newName) {
+    errors.name = 'Enter a full name'
   }
 
+  if (!newEmail) {
+    errors.email = 'Enter an email address'
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+    errors.email = 'Enter an email address in the correct format, like name@education.gov.uk'
+  }
+
+  if (!errors.name && !errors.email &&
+      newName === currentName.trim() &&
+      newEmail.toLowerCase() === currentEmail.trim().toLowerCase()) {
+    errors.name = 'Change the name or email address, or select cancel if you do not need to make a change'
+  }
+
+  if (Object.keys(errors).length) {
+    data.rglaErrors = errors
+    return res.redirect('/la-2026/la-ideas/pages/edit-rgla?error=true')
+  }
+
+  data.rglaErrors = {}
   data.rglaName = newName
   data.rglaEmail = newEmail
   data.rglaAction = 'save'
