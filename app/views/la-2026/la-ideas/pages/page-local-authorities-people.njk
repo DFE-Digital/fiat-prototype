@@ -17,8 +17,13 @@
   {# Success banner, shown when arriving from the change page #}
   {% if uriLastPart == "edit-rgla" %}
     {% set successHtml %}
-      <h3 class="govuk-notification-banner__heading">Regions group local authority lead updated</h3>
-      <p class="govuk-body">{{ data['rglaName'] | default("Catherine Ashworth") }} is now listed as the regions group local authority lead.</p>
+      {% if data['rglaAction'] == "delete" %}
+        <h3 class="govuk-notification-banner__heading">Regions group local authority lead deleted</h3>
+        <p class="govuk-body">{{ data['rglaName'] | default("Catherine Ashworth") }} has been removed as the regions group local authority lead.</p>
+      {% else %}
+        <h3 class="govuk-notification-banner__heading">Regions group local authority lead updated</h3>
+        <p class="govuk-body">{{ data['rglaName'] | default("Catherine Ashworth") }} is now listed as the regions group local authority lead.</p>
+      {% endif %}
     {% endset %}
     {{ govukNotificationBanner({
       type: "success",
@@ -33,8 +38,37 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      {# Regions group local authority lead #}
-      {% include "/la-2026/la-ideas/cards/people-dcs.njk" %}
+      {# Regions group local authority lead - empty card if the contact has been deleted #}
+      {% if data['rglaAction'] == "delete" %}
+        {{ govukSummaryList({
+          card: {
+            title: {
+              text: "Regions group local authority lead"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/la-2026/la-ideas/pages/edit-rgla",
+                  text: "Add",
+                  visuallyHiddenText: "regions group local authority lead"
+                }
+              ]
+            }
+          },
+          rows: [
+            {
+              key: { text: "Name" },
+              value: { text: "Not recorded" }
+            },
+            {
+              key: { text: "Email address" },
+              value: { text: "Not recorded" }
+            }
+          ]
+        }) }}
+      {% else %}
+        {% include "/la-2026/la-ideas/cards/people-dcs.njk" %}
+      {% endif %}
 
     </div>
   </div>

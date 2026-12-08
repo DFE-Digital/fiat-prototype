@@ -37,7 +37,7 @@
           classes: "govuk-!-width-two-thirds",
           autocomplete: "name",
           spellcheck: false,
-          value: data['rglaName'] | default("Catherine Ashworth")
+          value: "" if data['rglaAction'] == "delete" else (data['rglaName'] | default("Catherine Ashworth"))
         }) }}
 
         {{ govukInput({
@@ -54,14 +54,22 @@
           classes: "govuk-!-width-two-thirds",
           autocomplete: "email",
           spellcheck: false,
-          value: data['rglaEmail'] | default("catherine.ashworth@education.gov.uk")
+          value: "" if data['rglaAction'] == "delete" else (data['rglaEmail'] | default("catherine.ashworth@education.gov.uk"))
         }) }}
 
       {% endcall %}
 
       <div class="govuk-button-group">
         {{ govukButton({
-          text: "Save changes"
+          text: "Save changes",
+          name: "rglaAction",
+          value: "save"
+        }) }}
+        {{ govukButton({
+          text: "Delete contact",
+          classes: "govuk-button--secondary",
+          name: "rglaAction",
+          value: "delete"
         }) }}
         <a class="govuk-link" href="/la-2026/la-ideas/pages/page-local-authorities-people">Cancel</a>
       </div>
