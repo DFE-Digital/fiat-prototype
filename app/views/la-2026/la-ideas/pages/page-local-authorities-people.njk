@@ -15,7 +15,7 @@
 {% block laContent %}
 
   {# Success banner, shown when arriving from the change page #}
-  {% if uriLastPart == "edit-rgla" %}
+  {% if uriLastPart == "edit-rgla" or uriLastPart == "delete-rgla" %}
     {% set successHtml %}
       {% if data['rglaAction'] == "delete" %}
         <h3 class="govuk-notification-banner__heading">Regions group local authority lead deleted</h3>
