@@ -6,37 +6,9 @@
     Prototypes covering the work relating to the introduction of Local Authorities.
 </p>
 
-{% set laMvP %}
-    {# laMvP #}
-    {% include "/la-2026/index-content/la-mvp.njk" %}
-{% endset %} 
+{# LA Record MvP, shown directly under the heading #}
+{% include "/la-2026/index-content/la-mvp.njk" %}
 
-{% set laIdeas %}
-    {# laIdeas #}
-    {% include "/la-2026/index-content/la-ideas.njk" %}
-{% endset %}
+{# "LA record ideas" is hidden for now. To show it, include "/la-2026/index-content/la-ideas.njk" here. #}
 
-{# "LA record ideas" section hidden for now. To bring it back, add this to the end of the accordion items:
-    {
-        heading: {
-        text: "LA record ideas"
-        },
-        content: {
-        html: laIdeas
-        }
-    }
-#}
-{{ govukAccordion({
-    id: "la-2026-index",
-    items: [
-    {
-        heading: {
-        text: "LA Record MvP"
-        },
-        content: {
-        html: laMvP
-        },
-        expanded: true
-    }
-    ]
-}) }}
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
