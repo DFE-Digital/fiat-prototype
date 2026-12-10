@@ -6,21 +6,8 @@
     Minor experiments and changes to help increase consistency and add polish to the product.
 </p>
 
-{% set 232167notificationBanner %}
-    {# 232167-notification-banner #}
-    {% include "/small-iterations-current/index-content/232167-notification-banner.njk" %}
-{% endset %} 
+<h3 class="govuk-heading-m">Notification banner</h3>
 
-{{ govukAccordion({
-    id: "accordion-small-iteration-index",
-    items: [
-    {
-        heading: {
-        text: "Notification banner"
-        },
-        content: {
-        html: 232167notificationBanner
-        }
-    }
-    ]
-}) }}
+{% include "/small-iterations-current/index-content/232167-notification-banner.njk" %}
+
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">

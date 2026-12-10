@@ -6,21 +6,8 @@
     Experimenting with new styling updates, more in keeping with the wider DfE brand.
 </p>
 
-{% set facelift2026 %}
-    {# hero #}
-    {% include "/styling-experiments/index-content/facelift-2026.njk" %}
-{% endset %} 
+<h3 class="govuk-heading-m">Facelift 2026</h3>
 
-{{ govukAccordion({
-    id: "styling-experiments-index",
-    items: [
-    {
-        heading: {
-        text: "Facelift 2026"
-        },
-        content: {
-        html: facelift2026
-        }
-    }
-    ]
-}) }}
+{% include "/styling-experiments/index-content/facelift-2026.njk" %}
+
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">

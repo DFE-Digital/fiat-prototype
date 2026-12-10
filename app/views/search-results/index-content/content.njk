@@ -6,21 +6,8 @@
     Iterating on the existing search results page to include filters.
 </p>
 
-{% set searchresults %}
-    {# hero #}
-    {% include "/search-results/index-content/search-results.njk" %}
-{% endset %} 
+<h3 class="govuk-heading-m">Search results page</h3>
 
-{{ govukAccordion({
-    id: "search-results-index",
-    items: [
-    {
-        heading: {
-        text: "Search results page"
-        },
-        content: {
-        html: searchresults
-        }
-    }
-    ]
-}) }}
+{% include "/search-results/index-content/search-results.njk" %}
+
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">

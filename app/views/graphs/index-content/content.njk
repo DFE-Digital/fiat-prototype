@@ -6,34 +6,12 @@
     Prototypes exploring the use of graphs and charts as alterantive views of date.
 </p>
 
-{% set highchartsP1 %}
-    {# graphs-highcharts #}
-    {% include "/graphs/index-content/highcharts-p1.njk" %}
-{% endset %} 
+<h3 class="govuk-heading-m">Highcharts P1 - Pupil numbers - Bar chart</h3>
 
-{% set highchartsP2 %}
-    {# graphs-highcharts #}
-    {% include "/graphs/index-content/highcharts-p2.njk" %}
-{% endset %} 
+{% include "/graphs/index-content/highcharts-p1.njk" %}
 
-{{ govukAccordion({
-    id: "accordion-graphs-index",
-    items: [
-    {
-        heading: {
-        text: "Highcharts P1 - Pupil numbers - Bar chart"
-        },
-        content: {
-        html: highchartsP1
-        }
-    },
-    {
-        heading: {
-        text: "Highcharts P2 - Pupil numbers - Stacked comparison bar chart"
-        },
-        content: {
-        html: highchartsP2
-        }
-    }
-    ]
-}) }}
+<h3 class="govuk-heading-m">Highcharts P2 - Pupil numbers - Stacked comparison bar chart</h3>
+
+{% include "/graphs/index-content/highcharts-p2.njk" %}
+
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
