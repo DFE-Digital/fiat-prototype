@@ -11,4 +11,9 @@
   "west-midlands": { region: "West Midlands", name: "Imran Akhtar", email: "imran.akhtar@education.gov.uk" },
   "yorkshire-and-the-humber": { region: "Yorkshire and the Humber", name: "Laura Benson", email: "laura.benson@education.gov.uk" }
 } %}
+{# Default contact when a region's trust regulation lead is deleted: the region's Directorate Support Team (DST) mailbox. Placeholder addresses. #}
+{% set defaultContact = {
+  name: "Directorate Support Team",
+  emailSuffix: ".dst@education.gov.uk"
+} %}
 {% set order = ["east-midlands", "east-of-england", "london", "north-east", "north-west", "south-east", "south-west", "west-midlands", "yorkshire-and-the-humber"] %}

@@ -45,6 +45,28 @@
     ]
   }) }}
 
+  <h3 class="govuk-heading-m">Contact after deletion</h3>
+
+  <p class="govuk-body">Requests for {{ contact.region }} will go to the regional Directorate Support Team until a new trust regulation lead is added.</p>
+
+  {{ govukSummaryList({
+    card: {
+      title: {
+        text: contact.region + " default contact"
+      }
+    },
+    rows: [
+      {
+        key: { text: "Name" },
+        value: { text: contact.region + " " + trl.defaultContact.name }
+      },
+      {
+        key: { text: "Email address" },
+        value: { text: slug + trl.defaultContact.emailSuffix }
+      }
+    ]
+  }) }}
+
   <form action="page-contacts-delete" method="post" novalidate>
 
     <input type="hidden" name="region" value="{{ slug }}">

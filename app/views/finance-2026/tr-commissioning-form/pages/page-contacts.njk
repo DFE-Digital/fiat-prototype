@@ -51,7 +51,7 @@
     {% set contactEmail = data['trl_' + slug + '_email'] | default(contact.email) %}
     {% set isDeleted = data['trl_' + slug + '_deleted'] == "true" %}
     {% if isDeleted %}
-      {# Deleted: empty card with an Add action #}
+      {# Deleted: shows the region's default contact, with an Add action #}
       {{ govukSummaryList({
         card: {
           title: { text: contact.region },
@@ -66,8 +66,8 @@
           }
         },
         rows: [
-          { key: { text: "Name" }, value: { text: "Not recorded" } },
-          { key: { text: "Email address" }, value: { text: "Not recorded" } }
+          { key: { text: "Name" }, value: { text: contact.region + " " + trl.defaultContact.name + " (default)" } },
+          { key: { text: "Email address" }, value: { html: '<a href="mailto:' + slug + trl.defaultContact.emailSuffix + '" class="govuk-link">' + slug + trl.defaultContact.emailSuffix + '</a>' } }
         ]
       }) }}
     {% else %}
