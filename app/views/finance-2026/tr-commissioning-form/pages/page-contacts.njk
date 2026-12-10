@@ -49,9 +49,9 @@
     {% set contact = trl.regions[slug] %}
     {% set contactName = data['trl_' + slug + '_name'] | default(contact.name) %}
     {% set contactEmail = data['trl_' + slug + '_email'] | default(contact.email) %}
-    {% set isDeleted = data['trl_' + slug + '_deleted'] == "true" %}
+    {% set isDeleted = (data['trl_' + slug + '_deleted'] == "true") or (contact.isDefault and data['trl_' + slug + '_deleted'] != "false") %}
     {% if isDeleted %}
-      {# Deleted: shows the region's default contact, with an Add action #}
+      {# Default or deleted: shows the region's default contact, with a Change action #}
       {{ govukSummaryList({
         card: {
           title: { text: contact.region },
@@ -59,7 +59,7 @@
             items: [
               {
                 href: "page-contacts-edit?region=" + slug,
-                text: "Add",
+                text: "Change",
                 visuallyHiddenText: contact.region + " trust regulation lead"
               }
             ]

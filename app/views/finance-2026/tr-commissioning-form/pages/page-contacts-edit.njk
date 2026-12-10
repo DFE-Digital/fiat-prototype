@@ -11,7 +11,7 @@
 {# Region comes from ?region= in the link, which the prototype kit saves as data.region #}
 {% set slug = data['region'] %}
 {% set contact = trl.regions[slug] %}
-{% set isDeleted = data['trl_' + slug + '_deleted'] == "true" %}
+{% set isDeleted = (data['trl_' + slug + '_deleted'] == "true") or (contact.isDefault and data['trl_' + slug + '_deleted'] != "false") %}
 {% set currentName = "" if isDeleted else (data['trl_' + slug + '_name'] | default(contact.name)) %}
 {% set currentEmail = "" if isDeleted else (data['trl_' + slug + '_email'] | default(contact.email)) %}
 
@@ -48,7 +48,7 @@
 
     {% call govukFieldset({
       legend: {
-        text: ("Add" if isDeleted else "Change") + " trust regulation lead for " + contact.region,
+        text: "Change trust regulation lead for " + contact.region,
         classes: "govuk-fieldset__legend--l",
         isPageHeading: false
       }

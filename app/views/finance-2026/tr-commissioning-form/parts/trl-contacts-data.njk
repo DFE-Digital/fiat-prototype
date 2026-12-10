@@ -4,14 +4,15 @@
   "east-midlands": { region: "East Midlands", name: "Priya Shah", email: "priya.shah@education.gov.uk" },
   "east-of-england": { region: "East of England", name: "Tom Fletcher", email: "tom.fletcher@education.gov.uk" },
   "london": { region: "London", name: "Grace Okoye", email: "grace.okoye@education.gov.uk" },
-  "north-east": { region: "North East", name: "Michael Dunn", email: "michael.dunn@education.gov.uk" },
+  "north-east": { region: "North East", name: "Michael Dunn", email: "michael.dunn@education.gov.uk", isDefault: true },
   "north-west": { region: "North West", name: "Sarah Kenyon", email: "sarah.kenyon@education.gov.uk" },
   "south-east": { region: "South East", name: "James Whitfield", email: "james.whitfield@education.gov.uk" },
-  "south-west": { region: "South West", name: "Hannah Price", email: "hannah.price@education.gov.uk" },
+  "south-west": { region: "South West", name: "Hannah Price", email: "hannah.price@education.gov.uk", isDefault: true },
   "west-midlands": { region: "West Midlands", name: "Imran Akhtar", email: "imran.akhtar@education.gov.uk" },
-  "yorkshire-and-the-humber": { region: "Yorkshire and the Humber", name: "Laura Benson", email: "laura.benson@education.gov.uk" }
+  "yorkshire-and-the-humber": { region: "Yorkshire and the Humber", name: "Laura Benson", email: "laura.benson@education.gov.uk", isDefault: true }
 } %}
-{# Default contact when a region's trust regulation lead is deleted: the region's Directorate Support Team (DST) mailbox. Placeholder addresses. #}
+{# Regions with isDefault: true start with no named lead and show the default contact.
+   Default contact when a region's trust regulation lead is deleted: the region's Directorate Support Team (DST) mailbox. Placeholder addresses. #}
 {% set defaultContact = {
   name: "Directorate Support Team",
   emailSuffix: ".dst@education.gov.uk"
