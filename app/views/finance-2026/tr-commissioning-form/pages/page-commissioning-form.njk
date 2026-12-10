@@ -63,50 +63,8 @@
   </ul>
 
   <p class="govuk-body">
-    Email your completed form to the contact for the trust's region group.
+    Email your completed form to <a href="mailto:tr.commissioning@education.gov.uk" class="govuk-link">tr.commissioning@education.gov.uk</a>
   </p>
-
-  {# Region group contacts - placeholder names and email addresses #}
-  {% set regionContacts = [
-    { region: "East Midlands", name: "Priya Shah", email: "priya.shah@education.gov.uk" },
-    { region: "East of England", name: "Tom Fletcher", email: "tom.fletcher@education.gov.uk" },
-    { region: "London", name: "Grace Okoye", email: "grace.okoye@education.gov.uk" },
-    { region: "North East", name: "Michael Dunn", email: "michael.dunn@education.gov.uk" },
-    { region: "North West", name: "Sarah Kenyon", email: "sarah.kenyon@education.gov.uk" },
-    { region: "South East", name: "James Whitfield", email: "james.whitfield@education.gov.uk" },
-    { region: "South West", name: "Hannah Price", email: "hannah.price@education.gov.uk" },
-    { region: "West Midlands", name: "Imran Akhtar", email: "imran.akhtar@education.gov.uk" },
-    { region: "Yorkshire and the Humber", name: "Laura Benson", email: "laura.benson@education.gov.uk" }
-  ] %}
-
-  {% for contact in regionContacts %}
-    {{ govukSummaryList({
-      card: {
-        title: {
-          text: contact.region
-        },
-        actions: {
-          items: [
-            {
-              href: "#",
-              text: "Change",
-              visuallyHiddenText: contact.region + " contact"
-            }
-          ]
-        }
-      },
-      rows: [
-        {
-          key: { text: "Name" },
-          value: { text: contact.name }
-        },
-        {
-          key: { text: "Email address" },
-          value: { html: '<a href="mailto:' + contact.email + '" class="govuk-link">' + contact.email + '</a>' }
-        }
-      ]
-    }) }}
-  {% endfor %}
 
   <h3 class="govuk-heading-s">
     About the TR commissioning form
