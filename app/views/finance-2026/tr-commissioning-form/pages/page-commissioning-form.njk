@@ -79,38 +79,34 @@
     { region: "Yorkshire and the Humber", name: "Laura Benson", email: "laura.benson@education.gov.uk" }
   ] %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      {% for contact in regionContacts %}
-        {{ govukSummaryList({
-          card: {
-            title: {
-              text: contact.region
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: contact.region + " contact"
-                }
-              ]
-            }
-          },
-          rows: [
+  {% for contact in regionContacts %}
+    {{ govukSummaryList({
+      card: {
+        title: {
+          text: contact.region
+        },
+        actions: {
+          items: [
             {
-              key: { text: "Name" },
-              value: { text: contact.name }
-            },
-            {
-              key: { text: "Email address" },
-              value: { html: '<a href="mailto:' + contact.email + '" class="govuk-link">' + contact.email + '</a>' }
+              href: "#",
+              text: "Change",
+              visuallyHiddenText: contact.region + " contact"
             }
           ]
-        }) }}
-      {% endfor %}
-    </div>
-  </div>
+        }
+      },
+      rows: [
+        {
+          key: { text: "Name" },
+          value: { text: contact.name }
+        },
+        {
+          key: { text: "Email address" },
+          value: { html: '<a href="mailto:' + contact.email + '" class="govuk-link">' + contact.email + '</a>' }
+        }
+      ]
+    }) }}
+  {% endfor %}
 
   <h3 class="govuk-heading-s">
     About the TR commissioning form
