@@ -31,74 +31,69 @@
     href: "page-contacts"
   }) }}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
 
-      {% if errorList | length %}
-        {{ govukErrorSummary({
-          titleText: "There is a problem",
-          errorList: errorList
-        }) }}
-      {% endif %}
+  {% if errorList | length %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: errorList
+    }) }}
+  {% endif %}
 
-      <form action="page-contacts-edit" method="post" novalidate>
+  <form action="page-contacts-edit" method="post" novalidate>
 
-        <input type="hidden" name="region" value="{{ slug }}">
-        <input type="hidden" name="trlCurrentName" value="{{ currentName }}">
-        <input type="hidden" name="trlCurrentEmail" value="{{ currentEmail }}">
+    <input type="hidden" name="region" value="{{ slug }}">
+    <input type="hidden" name="trlCurrentName" value="{{ currentName }}">
+    <input type="hidden" name="trlCurrentEmail" value="{{ currentEmail }}">
 
-        {% call govukFieldset({
-          legend: {
-            text: "Change trust regulation lead for " + contact.region,
-            classes: "govuk-fieldset__legend--l",
-            isPageHeading: false
-          }
-        }) %}
+    {% call govukFieldset({
+      legend: {
+        text: "Change trust regulation lead for " + contact.region,
+        classes: "govuk-fieldset__legend--l",
+        isPageHeading: false
+      }
+    }) %}
 
-          {{ govukInput({
-            label: {
-              text: "Full name",
-              classes: "govuk-label--m"
-            },
-            id: "trl-name",
-            name: "trlNewName",
-            errorMessage: { text: nameError } if nameError else false,
-            classes: "govuk-!-width-two-thirds",
-            autocomplete: "name",
-            spellcheck: false,
-            value: data['trlNewName'] if hasErrors else currentName
-          }) }}
+      {{ govukInput({
+        label: {
+          text: "Full name",
+          classes: "govuk-label--m"
+        },
+        id: "trl-name",
+        name: "trlNewName",
+        errorMessage: { text: nameError } if nameError else false,
+        classes: "govuk-!-width-two-thirds",
+        autocomplete: "name",
+        spellcheck: false,
+        value: data['trlNewName'] if hasErrors else currentName
+      }) }}
 
-          {{ govukInput({
-            label: {
-              text: "Email address",
-              classes: "govuk-label--m"
-            },
-            hint: {
-              text: "For example, name@education.gov.uk"
-            },
-            id: "trl-email",
-            name: "trlNewEmail",
-            type: "email",
-            errorMessage: { text: emailError } if emailError else false,
-            classes: "govuk-!-width-two-thirds",
-            autocomplete: "email",
-            spellcheck: false,
-            value: data['trlNewEmail'] if hasErrors else currentEmail
-          }) }}
+      {{ govukInput({
+        label: {
+          text: "Email address",
+          classes: "govuk-label--m"
+        },
+        hint: {
+          text: "For example, name@education.gov.uk"
+        },
+        id: "trl-email",
+        name: "trlNewEmail",
+        type: "email",
+        errorMessage: { text: emailError } if emailError else false,
+        classes: "govuk-!-width-two-thirds",
+        autocomplete: "email",
+        spellcheck: false,
+        value: data['trlNewEmail'] if hasErrors else currentEmail
+      }) }}
 
-        {% endcall %}
+    {% endcall %}
 
-        <div class="govuk-button-group">
-          {{ govukButton({
-            text: "Save changes"
-          }) }}
-          <a class="govuk-link" href="page-contacts">Cancel</a>
-        </div>
-
-      </form>
-
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Save changes"
+      }) }}
+      <a class="govuk-link" href="page-contacts">Cancel</a>
     </div>
-  </div>
+
+  </form>
 
 {% endblock %}
