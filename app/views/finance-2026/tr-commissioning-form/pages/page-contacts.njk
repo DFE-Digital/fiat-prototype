@@ -28,6 +28,19 @@
     }) }}
   {% endif %}
 
+  {# Success banner after deleting a contact #}
+  {% if "deleted=" in currentURL and trl.regions[data['deleted']] %}
+    {% set removed = trl.regions[data['deleted']] %}
+    {% set deletedHtml %}
+      <h3 class="govuk-notification-banner__heading">Trust regulation lead deleted</h3>
+      <p class="govuk-body">{{ data['trl_' + data['deleted'] + '_name'] | default(removed.name) }} has been removed as the trust regulation lead for {{ removed.region }}.</p>
+    {% endset %}
+    {{ govukNotificationBanner({
+      type: "success",
+      html: deletedHtml
+    }) }}
+  {% endif %}
+
   <h3 class="govuk-heading-m">
       Trust regulation leads
   </h3>
@@ -36,6 +49,28 @@
     {% set contact = trl.regions[slug] %}
     {% set contactName = data['trl_' + slug + '_name'] | default(contact.name) %}
     {% set contactEmail = data['trl_' + slug + '_email'] | default(contact.email) %}
+    {% set isDeleted = data['trl_' + slug + '_deleted'] == "true" %}
+    {% if isDeleted %}
+      {# Deleted: empty card with an Add action #}
+      {{ govukSummaryList({
+        card: {
+          title: { text: contact.region },
+          actions: {
+            items: [
+              {
+                href: "page-contacts-edit?region=" + slug,
+                text: "Add",
+                visuallyHiddenText: contact.region + " trust regulation lead"
+              }
+            ]
+          }
+        },
+        rows: [
+          { key: { text: "Name" }, value: { text: "Not recorded" } },
+          { key: { text: "Email address" }, value: { text: "Not recorded" } }
+        ]
+      }) }}
+    {% else %}
     {{ govukSummaryList({
       card: {
         title: {
@@ -49,7 +84,7 @@
               visuallyHiddenText: contact.region + " trust regulation lead"
             },
             {
-              href: "#",
+              href: "page-contacts-delete?region=" + slug,
               text: "Delete",
               visuallyHiddenText: contact.region + " trust regulation lead"
             }
@@ -67,6 +102,7 @@
         }
       ]
     }) }}
+    {% endif %}
   {% endfor %}
 
 {% endblock %}

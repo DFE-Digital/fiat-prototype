@@ -1,0 +1,62 @@
+{% extends "finance-2026/tr-commissioning-form/layouts/trust_layout.njk" %}
+
+{% set pageTitle = "Abbey Academies Trust" %}
+{% set pageHeading = pageTitle %}
+
+{# Keep the Contacts tab selected #}
+{% set navActive = "contacts" %}
+
+{% import "/finance-2026/tr-commissioning-form/parts/trl-contacts-data.njk" as trl %}
+
+{# Region comes from ?region= in the link, which the prototype kit saves as data.region #}
+{% set slug = data['region'] %}
+{% set contact = trl.regions[slug] %}
+
+{% block trustContent %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "page-contacts"
+  }) }}
+
+  <h2 class="govuk-heading-l">Are you sure you want to delete this contact?</h2>
+
+  <p class="govuk-body">You should only delete incorrect information.</p>
+
+  <p class="govuk-body">Only the service support team can restore deleted contacts.</p>
+
+  <h3 class="govuk-heading-m">Contact to be deleted</h3>
+
+  {{ govukSummaryList({
+    card: {
+      title: {
+        text: contact.region + " trust regulation lead"
+      }
+    },
+    rows: [
+      {
+        key: { text: "Name" },
+        value: { text: data['trl_' + slug + '_name'] | default(contact.name) }
+      },
+      {
+        key: { text: "Email address" },
+        value: { text: data['trl_' + slug + '_email'] | default(contact.email) }
+      }
+    ]
+  }) }}
+
+  <form action="page-contacts-delete" method="post" novalidate>
+
+    <input type="hidden" name="region" value="{{ slug }}">
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Delete contact",
+        classes: "govuk-button--warning"
+      }) }}
+      <a class="govuk-link" href="page-contacts">Cancel</a>
+    </div>
+
+  </form>
+
+{% endblock %}

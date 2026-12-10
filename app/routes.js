@@ -99,7 +99,16 @@ router.post('/finance-2026/tr-commissioning-form/pages/page-contacts-edit', (req
   }
 
   data.trlErrors = {}
+  data['trl_' + slug + '_deleted'] = 'false'
   data['trl_' + slug + '_name'] = newName
   data['trl_' + slug + '_email'] = newEmail
   res.redirect('/finance-2026/tr-commissioning-form/pages/page-contacts?updated=' + encodeURIComponent(slug))
+})
+
+// TR commissioning form copy: delete a trust regulation lead after confirmation
+router.post('/finance-2026/tr-commissioning-form/pages/page-contacts-delete', (req, res) => {
+  const data = req.session.data
+  const slug = data.region
+  data['trl_' + slug + '_deleted'] = 'true'
+  res.redirect('/finance-2026/tr-commissioning-form/pages/page-contacts?deleted=' + encodeURIComponent(slug))
 })
