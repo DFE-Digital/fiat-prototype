@@ -13,24 +13,29 @@
       Contacts
   </h2>
 
+  {% import "/finance-2026/tr-commissioning-form/parts/trl-contacts-data.njk" as trl %}
+
+  {# Success banner after saving a change #}
+  {% if "updated=" in currentURL and trl.regions[data['updated']] %}
+    {% set updated = trl.regions[data['updated']] %}
+    {% set successHtml %}
+      <h3 class="govuk-notification-banner__heading">Trust regulation lead updated</h3>
+      <p class="govuk-body">{{ data['trl_' + data['updated'] + '_name'] | default(updated.name) }} is now listed as the trust regulation lead for {{ updated.region }}.</p>
+    {% endset %}
+    {{ govukNotificationBanner({
+      type: "success",
+      html: successHtml
+    }) }}
+  {% endif %}
+
   <h3 class="govuk-heading-m">
-      Trust regulation lead
+      Trust regulation leads
   </h3>
 
-  {# Region group contacts - placeholder names and email addresses #}
-  {% set regionContacts = [
-    { region: "East Midlands", name: "Priya Shah", email: "priya.shah@education.gov.uk" },
-    { region: "East of England", name: "Tom Fletcher", email: "tom.fletcher@education.gov.uk" },
-    { region: "London", name: "Grace Okoye", email: "grace.okoye@education.gov.uk" },
-    { region: "North East", name: "Michael Dunn", email: "michael.dunn@education.gov.uk" },
-    { region: "North West", name: "Sarah Kenyon", email: "sarah.kenyon@education.gov.uk" },
-    { region: "South East", name: "James Whitfield", email: "james.whitfield@education.gov.uk" },
-    { region: "South West", name: "Hannah Price", email: "hannah.price@education.gov.uk" },
-    { region: "West Midlands", name: "Imran Akhtar", email: "imran.akhtar@education.gov.uk" },
-    { region: "Yorkshire and the Humber", name: "Laura Benson", email: "laura.benson@education.gov.uk" }
-  ] %}
-
-  {% for contact in regionContacts %}
+  {% for slug in trl.order %}
+    {% set contact = trl.regions[slug] %}
+    {% set contactName = data['trl_' + slug + '_name'] | default(contact.name) %}
+    {% set contactEmail = data['trl_' + slug + '_email'] | default(contact.email) %}
     {{ govukSummaryList({
       card: {
         title: {
@@ -39,9 +44,9 @@
         actions: {
           items: [
             {
-              href: "#",
+              href: "page-contacts-edit?region=" + slug,
               text: "Change",
-              visuallyHiddenText: contact.region + " contact"
+              visuallyHiddenText: contact.region + " trust regulation lead"
             }
           ]
         }
@@ -49,11 +54,11 @@
       rows: [
         {
           key: { text: "Name" },
-          value: { text: contact.name }
+          value: { text: contactName }
         },
         {
           key: { text: "Email address" },
-          value: { html: '<a href="mailto:' + contact.email + '" class="govuk-link">' + contact.email + '</a>' }
+          value: { html: '<a href="mailto:' + contactEmail + '" class="govuk-link">' + contactEmail + '</a>' }
         }
       ]
     }) }}

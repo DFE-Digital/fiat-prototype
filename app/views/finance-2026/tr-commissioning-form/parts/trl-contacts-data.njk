@@ -1,0 +1,14 @@
+{# Trust regulation leads by region group - placeholder names and email addresses.
+   Imported by page-contacts and page-contacts-edit. Saved changes live in session data as trl_<slug>_name and trl_<slug>_email. #}
+{% set regions = {
+  "east-midlands": { region: "East Midlands", name: "Priya Shah", email: "priya.shah@education.gov.uk" },
+  "east-of-england": { region: "East of England", name: "Tom Fletcher", email: "tom.fletcher@education.gov.uk" },
+  "london": { region: "London", name: "Grace Okoye", email: "grace.okoye@education.gov.uk" },
+  "north-east": { region: "North East", name: "Michael Dunn", email: "michael.dunn@education.gov.uk" },
+  "north-west": { region: "North West", name: "Sarah Kenyon", email: "sarah.kenyon@education.gov.uk" },
+  "south-east": { region: "South East", name: "James Whitfield", email: "james.whitfield@education.gov.uk" },
+  "south-west": { region: "South West", name: "Hannah Price", email: "hannah.price@education.gov.uk" },
+  "west-midlands": { region: "West Midlands", name: "Imran Akhtar", email: "imran.akhtar@education.gov.uk" },
+  "yorkshire-and-the-humber": { region: "Yorkshire and the Humber", name: "Laura Benson", email: "laura.benson@education.gov.uk" }
+} %}
+{% set order = ["east-midlands", "east-of-england", "london", "north-east", "north-west", "south-east", "south-west", "west-midlands", "yorkshire-and-the-humber"] %}

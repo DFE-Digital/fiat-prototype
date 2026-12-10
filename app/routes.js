@@ -65,3 +65,41 @@ router.post('/la-2026/la-ideas/pages/edit-rgla', (req, res) => {
   data.rglaAction = 'save'
   res.redirect('/la-2026/la-ideas/pages/page-local-authorities-people?updated=rgla')
 })
+
+// TR commissioning form copy: change a trust regulation lead (one per region group)
+// Same checks as the LA contact change flow: name, email format, and unchanged details
+router.post('/finance-2026/tr-commissioning-form/pages/page-contacts-edit', (req, res) => {
+  const data = req.session.data
+  const slug = data.region
+  const newName = (data.trlNewName ?? '').trim()
+  const newEmail = (data.trlNewEmail ?? '').trim()
+  const currentName = (data.trlCurrentName ?? '').trim()
+  const currentEmail = (data.trlCurrentEmail ?? '').trim()
+  const errors = {}
+
+  if (!newName) {
+    errors.name = 'Enter a full name'
+  }
+
+  if (!newEmail) {
+    errors.email = 'Enter an email address'
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+    errors.email = 'Enter an email address in the correct format, like name@education.gov.uk'
+  }
+
+  if (!errors.name && !errors.email &&
+      newName === currentName &&
+      newEmail.toLowerCase() === currentEmail.toLowerCase()) {
+    errors.unchanged = 'Change the name or email address, or select cancel if you do not need to make a change'
+  }
+
+  if (Object.keys(errors).length) {
+    data.trlErrors = errors
+    return res.redirect('/finance-2026/tr-commissioning-form/pages/page-contacts-edit?region=' + encodeURIComponent(slug) + '&error=true')
+  }
+
+  data.trlErrors = {}
+  data['trl_' + slug + '_name'] = newName
+  data['trl_' + slug + '_email'] = newEmail
+  res.redirect('/finance-2026/tr-commissioning-form/pages/page-contacts?updated=' + encodeURIComponent(slug))
+})
