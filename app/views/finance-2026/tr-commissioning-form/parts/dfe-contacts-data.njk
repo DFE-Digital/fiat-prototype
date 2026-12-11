@@ -1,0 +1,11 @@
+{# Contacts in DfE for the trust - placeholder names and email addresses.
+   Imported by page-contacts and page-contact-edit. Saved changes live in session data as contact_<key>_name and contact_<key>_email; contact_<key>_deleted is "true" after a delete.
+   defaultName and defaultEmail are shown once a contact is deleted (placeholder regional mailbox). #}
+{% set roles = {
+  "trm": { title: "Trust relationship manager", name: "Rachel Moore", email: "rachel.moore@education.gov.uk" },
+  "trl": {
+    title: "Trust regulation lead", name: "Daniel Hughes", email: "daniel.hughes@education.gov.uk", canDelete: true,
+    defaultName: "East Midlands Directorate Support Team", defaultEmail: "east-midlands.dst@education.gov.uk"
+  }
+} %}
+{% set order = ["trm", "trl"] %}

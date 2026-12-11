@@ -1,0 +1,68 @@
+{% extends "finance-2026/tr-commissioning-form/layouts/trust_layout.njk" %}
+
+{% set pageTitle = "Abbey Academies Trust" %}
+{% set pageHeading = pageTitle %}
+
+{# Keep the Contacts tab selected #}
+{% set navActive = "contacts" %}
+
+{% import "/finance-2026/tr-commissioning-form/parts/dfe-contacts-data.njk" as dfe %}
+
+{# Role comes from ?role= in the link, which the prototype kit saves as data.role #}
+{% set key = data['role'] %}
+{% set role = dfe.roles[key] %}
+
+{% block trustContent %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "page-contacts"
+  }) }}
+
+  <h2 class="govuk-heading-l">Are you sure you want to delete this contact?</h2>
+
+  <p class="govuk-body">You should only delete incorrect information.</p>
+
+  <p class="govuk-body">Only the service support team can restore deleted contacts.</p>
+
+  <h3 class="govuk-heading-m">Contact to be deleted</h3>
+
+  {{ govukSummaryList({
+    card: {
+      title: { text: role.title }
+    },
+    rows: [
+      { key: { text: "Name" }, value: { text: data['contact_' + key + '_name'] | default(role.name) } },
+      { key: { text: "Email address" }, value: { text: data['contact_' + key + '_email'] | default(role.email) } }
+    ]
+  }) }}
+
+  <h3 class="govuk-heading-m">Default contact after deletion</h3>
+
+  <p class="govuk-body">The contact for the {{ role.title | lower }} will become a default email address.</p>
+
+  {{ govukSummaryList({
+    card: {
+      title: { text: role.title + " default contact" }
+    },
+    rows: [
+      { key: { text: "Name" }, value: { text: role.defaultName } },
+      { key: { text: "Email address" }, value: { text: role.defaultEmail } }
+    ]
+  }) }}
+
+  <form action="page-contact-delete" method="post" novalidate>
+
+    <input type="hidden" name="role" value="{{ key }}">
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Delete contact",
+        classes: "govuk-button--warning"
+      }) }}
+      <a class="govuk-link" href="page-contacts">Cancel</a>
+    </div>
+
+  </form>
+
+{% endblock %}

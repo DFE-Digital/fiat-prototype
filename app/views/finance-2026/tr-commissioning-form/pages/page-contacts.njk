@@ -41,6 +41,32 @@
     }) }}
   {% endif %}
 
+  {# Success banner after changing a contact in DfE #}
+  {% import "/finance-2026/tr-commissioning-form/parts/dfe-contacts-data.njk" as dfeBanner %}
+  {% if "removed=" in currentURL and dfeBanner.roles[data['removed']] %}
+    {% set removedRole = dfeBanner.roles[data['removed']] %}
+    {% set removedHtml %}
+      <h3 class="govuk-notification-banner__heading">{{ removedRole.title }} deleted</h3>
+      <p class="govuk-body">{{ data['contact_' + data['removed'] + '_name'] | default(removedRole.name) }} has been removed as the {{ removedRole.title | lower }}. The contact is now {{ removedRole.defaultEmail }}.</p>
+    {% endset %}
+    {{ govukNotificationBanner({
+      type: "success",
+      html: removedHtml
+    }) }}
+  {% endif %}
+
+  {% if "changed=" in currentURL and dfeBanner.roles[data['changed']] %}
+    {% set changedRole = dfeBanner.roles[data['changed']] %}
+    {% set changedHtml %}
+      <h3 class="govuk-notification-banner__heading">{{ changedRole.title }} updated</h3>
+      <p class="govuk-body">{{ data['contact_' + data['changed'] + '_name'] | default(changedRole.name) }} is now listed as the {{ changedRole.title | lower }}.</p>
+    {% endset %}
+    {{ govukNotificationBanner({
+      type: "success",
+      html: changedHtml
+    }) }}
+  {% endif %}
+
   {{ mojSubNavigation({
     label: "Contacts sub navigation",
     items: [
@@ -51,24 +77,30 @@
 
   <h3 class="govuk-heading-m">Contacts in DfE</h3>
 
-  {# Trust relationship manager and trust regulation lead - placeholder names #}
-  {% for role in [
-    { title: "Trust relationship manager", name: "Rachel Moore", email: "rachel.moore@education.gov.uk" },
-    { title: "Trust regulation lead", name: "Daniel Hughes", email: "daniel.hughes@education.gov.uk", canDelete: true }
-  ] %}
+  {% import "/finance-2026/tr-commissioning-form/parts/dfe-contacts-data.njk" as dfe %}
+
+  {% for key in dfe.order %}
+    {% set role = dfe.roles[key] %}
+    {% set roleName = data['contact_' + key + '_name'] | default(role.name) %}
+    {% set roleEmail = data['contact_' + key + '_email'] | default(role.email) %}
+    {% set roleDeleted = data['contact_' + key + '_deleted'] == "true" %}
+    {% if roleDeleted %}
+      {% set roleName = role.defaultName + " (default)" %}
+      {% set roleEmail = role.defaultEmail %}
+    {% endif %}
     {{ govukSummaryList({
       card: {
         title: { text: role.title },
         actions: {
           items: [
-            { href: "#", text: "Change", visuallyHiddenText: role.title },
-            { href: "#", text: "Delete", visuallyHiddenText: role.title } if role.canDelete
+            { href: "page-contact-edit?role=" + key, text: "Change", visuallyHiddenText: role.title | lower },
+            { href: "page-contact-delete?role=" + key, text: "Delete", visuallyHiddenText: role.title | lower } if (role.canDelete and not roleDeleted)
           ] | select
         }
       },
       rows: [
-        { key: { text: "Name" }, value: { text: role.name } },
-        { key: { text: "Email address" }, value: { html: '<a href="mailto:' + role.email + '" class="govuk-link">' + role.email + '</a>' } }
+        { key: { text: "Name" }, value: { text: roleName } },
+        { key: { text: "Email address" }, value: { html: '<a href="mailto:' + roleEmail + '" class="govuk-link">' + roleEmail + '</a>' } }
       ]
     }) }}
   {% endfor %}

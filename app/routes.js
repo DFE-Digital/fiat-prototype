@@ -112,3 +112,49 @@ router.post('/finance-2026/tr-commissioning-form/pages/page-contacts-delete', (r
   data['trl_' + slug + '_deleted'] = 'true'
   res.redirect('/finance-2026/tr-commissioning-form/pages/page-contacts?deleted=' + encodeURIComponent(slug))
 })
+
+// TR commissioning form copy: change a contact in DfE (trust relationship manager or trust regulation lead)
+router.post('/finance-2026/tr-commissioning-form/pages/page-contact-edit', (req, res) => {
+  const data = req.session.data
+  const key = data.role
+  const newName = (data.contactNewName ?? '').trim()
+  const newEmail = (data.contactNewEmail ?? '').trim()
+  const currentName = (data.contactCurrentName ?? '').trim()
+  const currentEmail = (data.contactCurrentEmail ?? '').trim()
+  const errors = {}
+
+  if (!newName) {
+    errors.name = 'Enter a full name'
+  }
+
+  if (!newEmail) {
+    errors.email = 'Enter an email address'
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+    errors.email = 'Enter an email address in the correct format, like name@education.gov.uk'
+  }
+
+  if (!errors.name && !errors.email &&
+      newName === currentName &&
+      newEmail.toLowerCase() === currentEmail.toLowerCase()) {
+    errors.unchanged = 'Change the name or email address, or select cancel if you do not need to make a change'
+  }
+
+  if (Object.keys(errors).length) {
+    data.contactErrors = errors
+    return res.redirect('/finance-2026/tr-commissioning-form/pages/page-contact-edit?role=' + encodeURIComponent(key) + '&error=true')
+  }
+
+  data.contactErrors = {}
+  data['contact_' + key + '_deleted'] = 'false'
+  data['contact_' + key + '_name'] = newName
+  data['contact_' + key + '_email'] = newEmail
+  res.redirect('/finance-2026/tr-commissioning-form/pages/page-contacts?changed=' + encodeURIComponent(key))
+})
+
+// TR commissioning form copy: delete a contact in DfE after confirmation
+router.post('/finance-2026/tr-commissioning-form/pages/page-contact-delete', (req, res) => {
+  const data = req.session.data
+  const key = data.role
+  data['contact_' + key + '_deleted'] = 'true'
+  res.redirect('/finance-2026/tr-commissioning-form/pages/page-contacts?removed=' + encodeURIComponent(key))
+})

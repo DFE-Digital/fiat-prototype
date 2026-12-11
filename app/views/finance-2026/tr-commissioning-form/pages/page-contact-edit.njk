@@ -1,0 +1,99 @@
+{% extends "finance-2026/tr-commissioning-form/layouts/trust_layout.njk" %}
+
+{% set pageTitle = "Abbey Academies Trust" %}
+{% set pageHeading = pageTitle %}
+
+{# Keep the Contacts tab selected #}
+{% set navActive = "contacts" %}
+
+{% import "/finance-2026/tr-commissioning-form/parts/dfe-contacts-data.njk" as dfe %}
+
+{# Role comes from ?role= in the link, which the prototype kit saves as data.role #}
+{% set key = data['role'] %}
+{% set role = dfe.roles[key] %}
+{% set isDeleted = data['contact_' + key + '_deleted'] == "true" %}
+{% set currentName = "" if isDeleted else (data['contact_' + key + '_name'] | default(role.name)) %}
+{% set currentEmail = "" if isDeleted else (data['contact_' + key + '_email'] | default(role.email)) %}
+
+{# Errors from the page-contact-edit route in routes.js #}
+{% set hasErrors = "error=true" in currentURL %}
+{% set errors = data['contactErrors'] if hasErrors else {} %}
+{% set errorList = [] %}
+{% if errors.name %}{% set errorList = (errorList.push({ text: errors.name, href: "#contact-name" }), errorList) %}{% endif %}
+{% if errors.email %}{% set errorList = (errorList.push({ text: errors.email, href: "#contact-email" }), errorList) %}{% endif %}
+{% if errors.unchanged %}{% set errorList = (errorList.push({ text: errors.unchanged, href: "#contact-name" }), errorList) %}{% endif %}
+{% set nameError = errors.name or errors.unchanged %}
+{% set emailError = errors.email or errors.unchanged %}
+
+{% block trustContent %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "page-contacts"
+  }) }}
+
+  {% if errorList | length %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: errorList
+    }) }}
+  {% endif %}
+
+  <form action="page-contact-edit" method="post" novalidate>
+
+    <input type="hidden" name="role" value="{{ key }}">
+    <input type="hidden" name="contactCurrentName" value="{{ currentName }}">
+    <input type="hidden" name="contactCurrentEmail" value="{{ currentEmail }}">
+
+    {% call govukFieldset({
+      legend: {
+        text: "Change " + (role.title | lower),
+        classes: "govuk-fieldset__legend--l",
+        isPageHeading: false
+      }
+    }) %}
+
+      {{ govukInput({
+        label: {
+          text: "Full name",
+          classes: "govuk-label--m"
+        },
+        id: "contact-name",
+        name: "contactNewName",
+        errorMessage: { text: nameError } if nameError else false,
+        classes: "govuk-!-width-two-thirds",
+        autocomplete: "name",
+        spellcheck: false,
+        value: data['contactNewName'] if hasErrors else currentName
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Email address",
+          classes: "govuk-label--m"
+        },
+        hint: {
+          text: "For example, name@education.gov.uk"
+        },
+        id: "contact-email",
+        name: "contactNewEmail",
+        type: "email",
+        errorMessage: { text: emailError } if emailError else false,
+        classes: "govuk-!-width-two-thirds",
+        autocomplete: "email",
+        spellcheck: false,
+        value: data['contactNewEmail'] if hasErrors else currentEmail
+      }) }}
+
+    {% endcall %}
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Save changes"
+      }) }}
+      <a class="govuk-link" href="page-contacts">Cancel</a>
+    </div>
+
+  </form>
+
+{% endblock %}
