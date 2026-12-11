@@ -54,15 +54,16 @@
   {# Trust relationship manager and trust regulation lead - placeholder names #}
   {% for role in [
     { title: "Trust relationship manager", name: "Rachel Moore", email: "rachel.moore@education.gov.uk" },
-    { title: "Trust regulation lead", name: "Daniel Hughes", email: "daniel.hughes@education.gov.uk" }
+    { title: "Trust regulation lead", name: "Daniel Hughes", email: "daniel.hughes@education.gov.uk", canDelete: true }
   ] %}
     {{ govukSummaryList({
       card: {
         title: { text: role.title },
         actions: {
           items: [
-            { href: "#", text: "Change", visuallyHiddenText: role.title }
-          ]
+            { href: "#", text: "Change", visuallyHiddenText: role.title },
+            { href: "#", text: "Delete", visuallyHiddenText: role.title } if role.canDelete
+          ] | select
         }
       },
       rows: [
