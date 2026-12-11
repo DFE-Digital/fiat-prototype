@@ -1,0 +1,21 @@
+{# Overview tab hidden for now. To bring it back, add this back into the navigation list:
+        {
+        href: "page-local-authorities-details",
+        text: "Overview",
+        active: true if navActive == "overview"
+        },
+#}
+{{ govukServiceNavigation({
+    navigation: [
+        {
+        href: "/performance-data/la-schools/pages/page-local-authorities-schools",
+        text: "Schools LA is responsible for (153)",
+        active: true if navActive == "schools"
+        },
+        {
+        href: "/performance-data/la-schools/pages/page-local-authorities-people",
+        text: "Contacts",
+        active: true if navActive == "people"
+        }
+    ]
+}) }}

@@ -1,0 +1,91 @@
+{% extends "/performance-data/la-schools/layouts/la_layout.njk" %}
+
+{% set pageTitle = "Leeds" %}
+{% set pageHeading = pageTitle %}
+
+{% set primNavActive = "home" %}
+
+{# Set an active state on the appropraite primary nav item #}
+{% set navActive = "people" %}
+
+{# Set an appropriate page caption #}
+{% set pageCaption = "Local authority" %}
+
+{# Custom block for the main content area of an LA page #}
+{% block laContent %}
+
+  {# Success banner, shown when arriving from the change page #}
+  {% if "updated=rgla" in currentURL or uriLastPart == "delete-rgla" %}
+    {% set successHtml %}
+      {% if data['rglaAction'] == "delete" %}
+        <h3 class="govuk-notification-banner__heading">Regions group local authority lead deleted</h3>
+        <p class="govuk-body">{{ data['rglaName'] | default("Catherine Ashworth") }} has been removed as the regions group local authority lead.</p>
+      {% else %}
+        <h3 class="govuk-notification-banner__heading">Regions group local authority lead updated</h3>
+        <p class="govuk-body">{{ data['rglaName'] | default("Catherine Ashworth") }} is now listed as the regions group local authority lead.</p>
+      {% endif %}
+    {% endset %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukNotificationBanner({
+          type: "success",
+          html: successHtml
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
+  <h2 class="govuk-heading-l">
+      Contacts
+  </h2>
+
+  {# Sub navigation for contacts #}
+  {% set subNavActive = "contacts-dfe" %}
+  {% include "/performance-data/la-schools/parts/contacts-sub_nav.njk" %}
+
+  <h3 class="govuk-heading-m">Contacts in DfE</h3>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {# Regions group local authority lead - empty card if the contact has been deleted #}
+      {% if data['rglaAction'] == "delete" %}
+        {{ govukSummaryList({
+          card: {
+            title: {
+              text: "Regions group local authority lead"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/performance-data/la-schools/pages/edit-rgla",
+                  text: "Add",
+                  visuallyHiddenText: "regions group local authority lead"
+                }
+              ]
+            }
+          },
+          rows: [
+            {
+              key: { text: "Name" },
+              value: { text: "Not recorded" }
+            },
+            {
+              key: { text: "Email address" },
+              value: { text: "Not recorded" }
+            }
+          ]
+        }) }}
+      {% else %}
+        {% include "/performance-data/la-schools/cards/people-dcs.njk" %}
+      {% endif %}
+
+    </div>
+  </div>
+
+  <hr class="govuk-section-break govuk-section-break--m">
+
+  {# Sources and updates #}
+  {% include "/performance-data/la-schools/parts/contacts-sourcesUpdates.njk" %}
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{# Regions group local authority lead #}
+{{ govukSummaryList({
+    card: {
+    title: {
+        text: "Regions group local authority lead"
+    },
+    actions: {
+        items: [
+        {
+            href: "/performance-data/la-schools/pages/edit-rgla",
+            text: "Change",
+            visuallyHiddenText: "regions group local authority lead"
+        }
+        ]
+    }
+    },
+    rows: [
+    {
+        key: {
+            text: "Name"
+        },
+        value: {
+            text: data['rglaName'] | default("Catherine Ashworth")
+        }
+    },
+    {
+        key: {
+            text: "Email address"
+        },
+        value: {
+            html: "<a href='mailto:" + (data['rglaEmail'] | default("catherine.ashworth@education.gov.uk")) + "' class='govuk-link'>" + (data['rglaEmail'] | default("catherine.ashworth@education.gov.uk")) + "</a>"
+        }
+    }
+    ]
+}) }}
+
+{# Deputy director of children's services - hidden for now
+{{ govukSummaryList({
+    card: {
+    title: {
+        text: "Deputy director of children's services"
+    }
+    },
+    rows: [
+    {
+        key: {
+            text: "Name"
+        },
+        value: {
+            text: "Daniel Mensah"
+        }
+    },
+    {
+        key: {
+            text: "Email address"
+        },
+        value: {
+            html: "<a href='mailto:daniel.mensah@leeds.gov.uk' class='govuk-link'>daniel.mensah@leeds.gov.uk</a>"
+        }
+    }
+    ]
+}) }}
+#}

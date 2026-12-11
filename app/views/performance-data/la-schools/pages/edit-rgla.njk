@@ -1,0 +1,98 @@
+{% extends "/performance-data/la-schools/layouts/la_main.njk" %}
+
+{% set pageTitle = "Leeds" %}
+{% set pageHeading = pageTitle %}
+{% set pageCaption = "Local authority" %}
+
+{# Keep the LA header with the Contacts tab selected #}
+{% set navActive = "people" %}
+
+{% block content %}
+
+{# Errors from the edit-rgla route in routes.js #}
+{% set hasErrors = "error=true" in currentURL %}
+{% set errors = data['rglaErrors'] if hasErrors else {} %}
+{% set errorList = [] %}
+{% if errors.name %}{% set errorList = (errorList.push({ text: errors.name, href: "#rgla-name" }), errorList) %}{% endif %}
+{% if errors.email %}{% set errorList = (errorList.push({ text: errors.email, href: "#rgla-email" }), errorList) %}{% endif %}
+{# Unchanged details: one summary item, both fields marked #}
+{% if errors.unchanged %}{% set errorList = (errorList.push({ text: errors.unchanged, href: "#rgla-name" }), errorList) %}{% endif %}
+{% set nameError = errors.name or errors.unchanged %}
+{% set emailError = errors.email or errors.unchanged %}
+
+{{ govukBackLink({
+  text: "Back",
+  href: "/performance-data/la-schools/pages/page-local-authorities-people"
+}) }}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errorList | length %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+
+    <form action="/performance-data/la-schools/pages/edit-rgla" method="post" novalidate>
+
+      {% call govukFieldset({
+        legend: {
+          text: "Change regions group local authority lead",
+          classes: "govuk-fieldset__legend--l",
+          isPageHeading: false
+        }
+      }) %}
+
+        {{ govukInput({
+          label: {
+            text: "Full name",
+            classes: "govuk-label--m"
+          },
+          id: "rgla-name",
+          name: "newRglaName",
+          errorMessage: { text: nameError } if nameError else false,
+          classes: "govuk-!-width-two-thirds",
+          autocomplete: "name",
+          spellcheck: false,
+          value: data['newRglaName'] if hasErrors else ("" if data['rglaAction'] == "delete" else (data['rglaName'] | default("Catherine Ashworth")))
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Email address",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "For example, name@education.gov.uk"
+          },
+          id: "rgla-email",
+          name: "newRglaEmail",
+          errorMessage: { text: emailError } if emailError else false,
+          type: "email",
+          classes: "govuk-!-width-two-thirds",
+          autocomplete: "email",
+          spellcheck: false,
+          value: data['newRglaEmail'] if hasErrors else ("" if data['rglaAction'] == "delete" else (data['rglaEmail'] | default("catherine.ashworth@education.gov.uk")))
+        }) }}
+
+      {% endcall %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Save changes"
+        }) }}
+        <a class="govuk-link" href="/performance-data/la-schools/pages/page-local-authorities-people">Cancel</a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block footer %}
+  {% include "/la-2026/la-mvp/parts/rsd-footer.njk" %}
+{% endblock %}

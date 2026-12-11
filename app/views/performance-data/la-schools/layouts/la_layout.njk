@@ -1,0 +1,27 @@
+{% extends "/performance-data/la-schools/layouts/la_main.njk" %}
+
+{% set pageTitle = "Leeds" %}
+{% set pageHeading = pageTitle %}
+{% set primNavActive = "home-la" %}
+
+{% block content %} 
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-full">
+
+      {# Start of content block #}
+
+        {% block laContent %}
+          Text goes here, override this by overriding the block
+        {% endblock %}
+
+    </div>
+
+  </div>
+
+{% endblock %}
+
+{% block footer %}
+  {% include "/la-2026/la-mvp/parts/rsd-footer.njk" %}
+{% endblock %}
