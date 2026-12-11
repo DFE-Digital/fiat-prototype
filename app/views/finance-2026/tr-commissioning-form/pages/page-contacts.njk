@@ -51,10 +51,10 @@
 
   <h3 class="govuk-heading-m">Contacts in DfE</h3>
 
-  {# Trust relationship manager and SFSO lead - placeholder names #}
+  {# Trust relationship manager and trust regulation lead - placeholder names #}
   {% for role in [
     { title: "Trust relationship manager", name: "Rachel Moore", email: "rachel.moore@education.gov.uk" },
-    { title: "SFSO (Schools financial support and oversight) lead", name: "Daniel Hughes", email: "daniel.hughes@education.gov.uk" }
+    { title: "Trust regulation lead", name: "Daniel Hughes", email: "daniel.hughes@education.gov.uk" }
   ] %}
     {{ govukSummaryList({
       card: {
@@ -75,7 +75,7 @@
   {% set sourcesHtml %}
     <h3 class="govuk-heading-s">In DfE</h3>
     <ul class="govuk-list govuk-list--bullet">
-      <li>Trust relationship manager and SFSO lead taken from internal DfE records</li>
+      <li>Trust relationship manager and trust regulation lead taken from internal DfE records</li>
     </ul>
     <a href="#" class="govuk-link" target="_blank">More about the data we use (opens in a new tab)</a>
   {% endset %}
