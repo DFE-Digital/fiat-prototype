@@ -158,3 +158,38 @@ router.post('/finance-2026/tr-commissioning-form/pages/page-contact-delete', (re
   data['contact_' + key + '_deleted'] = 'true'
   res.redirect('/finance-2026/tr-commissioning-form/pages/page-contacts?removed=' + encodeURIComponent(key))
 })
+
+// Recent changes page: latest commits on main from the public GitHub repo.
+// Cached for 10 minutes so we stay well inside GitHub's limit of 60 unauthenticated requests an hour.
+const recentChanges = { commits: null, fetchedAt: 0 }
+
+router.get('/recent-changes', async (req, res) => {
+  const tenMinutes = 10 * 60 * 1000
+  let error = null
+
+  if (!recentChanges.commits || Date.now() - recentChanges.fetchedAt > tenMinutes) {
+    try {
+      const response = await fetch('https://api.github.com/repos/DFE-Digital/fiat-prototype/commits?sha=main&per_page=30', {
+        headers: { 'User-Agent': 'fiat-prototype', Accept: 'application/vnd.github+json' }
+      })
+      if (!response.ok) throw new Error('GitHub responded with ' + response.status)
+      const json = await response.json()
+      recentChanges.commits = json.map(c => {
+        const date = new Date(c.commit.author.date)
+        return {
+          message: c.commit.message.split('\n')[0],
+          author: c.commit.author.name,
+          date: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }),
+          time: date.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' }).replace(' ', ''),
+          url: c.html_url,
+          sha: c.sha.slice(0, 7)
+        }
+      })
+      recentChanges.fetchedAt = Date.now()
+    } catch (err) {
+      error = err.message
+    }
+  }
+
+  res.render('recent-changes', { commits: recentChanges.commits || [], recentChangesError: error })
+})

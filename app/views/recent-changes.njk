@@ -1,0 +1,55 @@
+{% extends "layouts/main.njk" %}
+
+{% set pageTitle = "Recent changes" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">Recent changes</h1>
+
+    <p class="govuk-body-l">The latest changes to the prototype on the main branch in GitHub, newest first.</p>
+
+    {% if commits | length %}
+      {% set rows = [] %}
+      {% for c in commits %}
+        {% set rows = (rows.push([
+          { text: c.date + " at " + c.time },
+          { html: '<a href="' + c.url + '" class="govuk-link" target="_blank" rel="noopener">' + (c.message | escape) + '</a>' },
+          { text: c.author }
+        ]), rows) %}
+      {% endfor %}
+
+      {{ govukTable({
+        caption: "Latest " + (commits | length) + " changes",
+        captionClasses: "govuk-table__caption--m",
+        firstCellIsHeader: false,
+        head: [
+          { text: "Date" },
+          { text: "Change (opens in new tab)" },
+          { text: "Author" }
+        ],
+        rows: rows
+      }) }}
+    {% else %}
+      {{ govukInsetText({
+        text: "Recent changes could not be loaded from GitHub. Try again later."
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body">
+      <a href="https://github.com/DFE-Digital/fiat-prototype/commits/main" class="govuk-link" target="_blank" rel="noopener">See all changes on GitHub (opens in new tab)</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}
