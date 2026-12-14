@@ -67,13 +67,17 @@
     }) }}
   {% endif %}
 
-  {{ mojSubNavigation({
-    label: "Contacts sub navigation",
-    items: [
-      { text: "In DfE", href: "page-contacts", active: true },
-      { text: "In this trust", href: "#" }
-    ]
-  }) }}
+  {# Contacts sub navigation. "In this trust" is disabled (not a link) until that page exists. #}
+  <nav class="moj-sub-navigation" aria-label="Contacts sub navigation">
+    <ul class="moj-sub-navigation__list">
+      <li class="moj-sub-navigation__item">
+        <a class="moj-sub-navigation__link" aria-current="page" href="page-contacts">In DfE</a>
+      </li>
+      <li class="moj-sub-navigation__item">
+        <span class="moj-sub-navigation__link" aria-disabled="true" style="color: #505a5f; text-decoration: none; cursor: not-allowed;">In this trust</span>
+      </li>
+    </ul>
+  </nav>
 
   <h3 class="govuk-heading-m">Contacts in DfE</h3>
 
