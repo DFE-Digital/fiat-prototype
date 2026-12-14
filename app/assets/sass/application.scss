@@ -816,4 +816,9 @@
   .govuk-button-group {
     margin-bottom: 0;
   }
+
+  // White fill for checkboxes on the grey background
+  .govuk-checkboxes__label::before {
+    background-color: govuk-colour("white");
+  }
 }
