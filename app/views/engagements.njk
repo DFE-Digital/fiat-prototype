@@ -53,7 +53,7 @@
 
     <div class="govuk-grid-column-one-third">
 
-      <form id="engagements-filter" novalidate>
+      <form id="engagements-filter" class="app-filter-panel" novalidate>
 
         <h2 class="govuk-heading-m">Filter engagements</h2>
 
@@ -102,8 +102,7 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Apply filters",
-            classes: "govuk-button--secondary"
+            text: "Apply filters"
           }) }}
           <a href="/engagements" class="govuk-link" id="engagements-clear">Clear filters</a>
         </div>
