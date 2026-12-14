@@ -8,35 +8,153 @@
 
 {# Engagements - placeholder data #}
 {% set engagements = [
-  { date: "18 November 2026", type: "Strategic conversation", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0418", lead: "Rachel Moore" },
-  { date: "21 October 2026", type: "Other engagement type", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0377", lead: "Daniel Hughes" },
-  { date: "9 September 2026", type: "Other engagement type", orgType: "Academy", ukprn: "10082916", trn: "TR02147", ref: "ENG-2026-0302", lead: "Rachel Moore" },
-  { date: "14 July 2026", type: "Strategic conversation", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0251", lead: "Priya Shah" },
-  { date: "3 June 2026", type: "Other engagement type", orgType: "Academy", ukprn: "10079453", trn: "TR02147", ref: "ENG-2026-0196", lead: "Daniel Hughes" }
+  { date: "18 November 2026", isoDate: "2026-11-18", type: "Strategic conversation", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0418", lead: "Rachel Moore" },
+  { date: "21 October 2026", isoDate: "2026-10-21", type: "Other engagement type", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0377", lead: "Daniel Hughes" },
+  { date: "9 September 2026", isoDate: "2026-09-09", type: "Other engagement type", orgType: "Academy", ukprn: "10082916", trn: "TR02147", ref: "ENG-2026-0302", lead: "Rachel Moore" },
+  { date: "14 July 2026", isoDate: "2026-07-14", type: "Strategic conversation", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0251", lead: "Priya Shah" },
+  { date: "3 June 2026", isoDate: "2026-06-03", type: "Other engagement type", orgType: "Academy", ukprn: "10079453", trn: "TR02147", ref: "ENG-2026-0196", lead: "Daniel Hughes" }
 ] %}
 
-{# Custom block for the main content area of a trust page #}
-{% block trustContent %}
+{# Override the layout's two-thirds column: cards in two thirds, filters in the remaining third #}
+{% block content %}
 
-  <h2 class="govuk-heading-l">
-      Engagements
-  </h2>
+  <div class="govuk-grid-row">
 
-  {% for e in engagements %}
-    {{ govukSummaryList({
-      card: {
-        title: { text: e.type + " – " + e.date }
-      },
-      rows: [
-        { key: { text: "UKPRN" }, value: { text: e.ukprn } },
-        { key: { text: "TRN" }, value: { text: e.trn } },
-        { key: { text: "Date of engagement" }, value: { text: e.date } },
-        { key: { text: "Type of engagement" }, value: { text: e.type } },
-        { key: { text: "Organisation type" }, value: { text: e.orgType } },
-        { key: { text: "Visit reference" }, value: { text: e.ref } },
-        { key: { text: "Lead DfE attendee" }, value: { text: e.lead } }
-      ]
-    }) }}
-  {% endfor %}
+    <div class="govuk-grid-column-two-thirds">
 
+      <h2 class="govuk-heading-l">
+          Engagements
+      </h2>
+
+      <p class="govuk-body" id="engagements-count" aria-live="polite">Showing {{ engagements | length }} of {{ engagements | length }} engagements</p>
+
+      {% for e in engagements %}
+        <div class="app-engagement" data-type="{{ e.type }}" data-date="{{ e.isoDate }}">
+          {{ govukSummaryList({
+            card: {
+              title: { text: e.type + " – " + e.date }
+            },
+            rows: [
+              { key: { text: "UKPRN" }, value: { text: e.ukprn } },
+              { key: { text: "TRN" }, value: { text: e.trn } },
+              { key: { text: "Date of engagement" }, value: { text: e.date } },
+              { key: { text: "Type of engagement" }, value: { text: e.type } },
+              { key: { text: "Organisation type" }, value: { text: e.orgType } },
+              { key: { text: "Visit reference" }, value: { text: e.ref } },
+              { key: { text: "Lead DfE attendee" }, value: { text: e.lead } }
+            ]
+          }) }}
+        </div>
+      {% endfor %}
+
+      <p class="govuk-body" id="engagements-none" hidden>No engagements match your filters.</p>
+
+    </div>
+
+    <div class="govuk-grid-column-one-third">
+
+      <form id="engagements-filter" novalidate>
+
+        <h2 class="govuk-heading-m">Filter engagements</h2>
+
+        {{ govukCheckboxes({
+          name: "engagementType",
+          classes: "govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Type of engagement",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          items: [
+            { value: "Strategic conversation", text: "Strategic conversation" },
+            { value: "Other engagement type", text: "Other engagement type" }
+          ]
+        }) }}
+
+        {{ govukDateInput({
+          id: "date-from",
+          namePrefix: "dateFrom",
+          fieldset: {
+            legend: {
+              text: "Date from",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: {
+            text: "For example, 1 6 2026"
+          }
+        }) }}
+
+        {{ govukDateInput({
+          id: "date-to",
+          namePrefix: "dateTo",
+          fieldset: {
+            legend: {
+              text: "Date to",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: {
+            text: "For example, 30 11 2026"
+          }
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Apply filters",
+            classes: "govuk-button--secondary"
+          }) }}
+          <a href="/engagements" class="govuk-link" id="engagements-clear">Clear filters</a>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  // Filters the engagement cards in the browser by type and date range
+  (function () {
+    var form = document.getElementById('engagements-filter')
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.app-engagement'))
+    var count = document.getElementById('engagements-count')
+    var none = document.getElementById('engagements-none')
+
+    function readDate (prefix) {
+      var d = form.querySelector('[name="' + prefix + '-day"]').value.trim()
+      var m = form.querySelector('[name="' + prefix + '-month"]').value.trim()
+      var y = form.querySelector('[name="' + prefix + '-year"]').value.trim()
+      if (!d && !m && !y) return null
+      if (!y) return null
+      var pad = function (n) { return ('0' + n).slice(-2) }
+      return y + '-' + pad(m || (prefix === 'dateTo' ? 12 : 1)) + '-' + pad(d || (prefix === 'dateTo' ? 31 : 1))
+    }
+
+    function apply () {
+      var types = Array.prototype.slice.call(form.querySelectorAll('[name="engagementType"]:checked')).map(function (el) { return el.value })
+      var from = readDate('dateFrom')
+      var to = readDate('dateTo')
+      var shown = 0
+      cards.forEach(function (card) {
+        var ok = (!types.length || types.indexOf(card.dataset.type) !== -1) &&
+          (!from || card.dataset.date >= from) &&
+          (!to || card.dataset.date <= to)
+        card.hidden = !ok
+        if (ok) shown++
+      })
+      count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' engagements'
+      none.hidden = shown !== 0
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault()
+      apply()
+    })
+  })()
+</script>
 {% endblock %}
