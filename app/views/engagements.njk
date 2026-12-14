@@ -18,15 +18,16 @@
 {# Override the layout's two-thirds column: cards in two thirds, filters in the remaining third #}
 {% block content %}
 
+  <h2 class="govuk-heading-l">
+      Engagements
+  </h2>
+
+  {# The results count and "Filter engagements" use the same heading size, so the first card and the grey filter panel line up #}
   <div class="govuk-grid-row">
 
     <div class="govuk-grid-column-two-thirds">
 
-      <h2 class="govuk-heading-l">
-          Engagements
-      </h2>
-
-      <p class="govuk-body" id="engagements-count" aria-live="polite">Showing {{ engagements | length }} of {{ engagements | length }} engagements</p>
+      <p class="govuk-heading-m" id="engagements-count" aria-live="polite">Showing {{ engagements | length }} of {{ engagements | length }} engagements</p>
 
       {% for e in engagements %}
         <div class="app-engagement" data-type="{{ e.type }}" data-date="{{ e.isoDate }}">
