@@ -1,0 +1,60 @@
+{% extends "finance-2026/tr-commissioning-form/layouts/trust_layout.njk" %}
+
+{# Timeline version of the Engagements page, using the MoJ timeline styles
+   (the Home Office design system timeline is based on the same pattern) #}
+
+{% set pageTitle = "Abbey Academies Trust" %}
+{% set pageHeading = pageTitle %}
+
+{# Keep the Engagements tab selected #}
+{% set navActive = "engagements" %}
+
+{# Engagements - placeholder data #}
+{% set engagements = [
+  { date: "18 November 2026", isoDate: "2026-11-18", type: "Strategic conversation", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0418", lead: "Rachel Moore" },
+  { date: "21 October 2026", isoDate: "2026-10-21", type: "Other engagement type", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0377", lead: "Daniel Hughes" },
+  { date: "9 September 2026", isoDate: "2026-09-09", type: "Other engagement type", orgType: "Academy", ukprn: "10082916", trn: "TR02147", ref: "ENG-2026-0302", lead: "Rachel Moore" },
+  { date: "14 July 2026", isoDate: "2026-07-14", type: "Strategic conversation", orgType: "Multi-academy trust", ukprn: "10061234", trn: "TR02147", ref: "ENG-2026-0251", lead: "Priya Shah" },
+  { date: "3 June 2026", isoDate: "2026-06-03", type: "Other engagement type", orgType: "Academy", ukprn: "10079453", trn: "TR02147", ref: "ENG-2026-0196", lead: "Daniel Hughes" }
+] %}
+
+{% block trustContent %}
+
+  <h2 class="govuk-heading-l">
+      Engagements
+  </h2>
+
+  <div class="moj-timeline">
+    {% for e in engagements %}
+      <div class="moj-timeline__item">
+
+        <div class="moj-timeline__header">
+          <h3 class="moj-timeline__title">{{ e.type }}</h3>
+          <p class="moj-timeline__byline">by {{ e.lead }}</p>
+        </div>
+
+        <p class="moj-timeline__date">
+          <time datetime="{{ e.isoDate }}">{{ e.date }}</time>
+        </p>
+
+        <div class="moj-timeline__description">
+          <dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-0">
+            {% for row in [
+              ["UKPRN", e.ukprn],
+              ["TRN", e.trn],
+              ["Organisation type", e.orgType],
+              ["Visit reference", e.ref]
+            ] %}
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key govuk-!-font-size-16">{{ row[0] }}</dt>
+                <dd class="govuk-summary-list__value govuk-!-font-size-16">{{ row[1] }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+
+{% endblock %}
