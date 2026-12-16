@@ -822,3 +822,21 @@
     background-color: govuk-colour("white");
   }
 }
+
+// Engagement details inside the timeline (Engagements timeline page)
+.app-timeline-details {
+  display: inline-block;
+  background-color: govuk-colour("light-grey");
+  padding: govuk-spacing(4) govuk-spacing(6);
+
+  // Shrink the list to its content rather than the full column width
+  .govuk-summary-list {
+    width: auto;
+  }
+
+  .govuk-summary-list__key {
+    width: auto;
+    padding-right: govuk-spacing(6);
+    white-space: nowrap;
+  }
+}
