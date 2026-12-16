@@ -30,7 +30,6 @@
 
         <div class="moj-timeline__header">
           <h3 class="moj-timeline__title">{{ e.type }}</h3>
-          <p class="moj-timeline__byline">by {{ e.lead }}</p>
         </div>
 
         <p class="moj-timeline__date">
@@ -43,7 +42,8 @@
               ["UKPRN", e.ukprn],
               ["TRN", e.trn],
               ["Organisation type", e.orgType],
-              ["Visit reference", e.ref]
+              ["Visit reference", e.ref],
+              ["Lead DfE attendee", e.lead]
             ] %}
               <div class="govuk-summary-list__row">
                 <dt class="govuk-summary-list__key govuk-!-font-size-16">{{ row[0] }}</dt>
