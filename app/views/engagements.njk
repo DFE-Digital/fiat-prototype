@@ -27,7 +27,9 @@
 
     <div class="govuk-grid-column-two-thirds">
 
+      {# Results count, only needed with the filters:
       <p class="govuk-heading-m" id="engagements-count" aria-live="polite">Showing {{ engagements | length }} of {{ engagements | length }} engagements</p>
+      #}
 
       {% for e in engagements %}
         <div class="app-engagement" data-type="{{ e.type }}" data-date="{{ e.isoDate }}">
@@ -52,6 +54,7 @@
 
     </div>
 
+    {# Filters hidden for now. To show them again, remove this comment wrapper.
     <div class="govuk-grid-column-one-third">
 
       <h2 class="govuk-heading-m">Filter engagements</h2>
@@ -111,6 +114,7 @@
       </form>
 
     </div>
+    #}
 
   </div>
 
@@ -121,6 +125,7 @@
   // Filters the engagement cards in the browser by type and date range
   (function () {
     var form = document.getElementById('engagements-filter')
+    if (!form) return // filters are hidden
     var cards = Array.prototype.slice.call(document.querySelectorAll('.app-engagement'))
     var count = document.getElementById('engagements-count')
     var none = document.getElementById('engagements-none')
