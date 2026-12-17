@@ -34,14 +34,14 @@
       <tr class="govuk-table__row">
         <td class="govuk-table__header" rowspan="2"><span class="govuk-visually-hidden">Phase</span></td>
         {% for m in measures %}
-          <th scope="colgroup" colspan="3" class="govuk-table__header app-performance-table__group">{{ m.name }}</th>
+          <th scope="colgroup" colspan="3" class="govuk-table__header">{{ m.name }}</th>
         {% endfor %}
       </tr>
       <tr class="govuk-table__row">
         {% for m in measures %}
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric app-performance-table__sub app-performance-table__group-start">LA</th>
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric app-performance-table__sub">Regional</th>
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric app-performance-table__sub">National</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">LA</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Regional</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">National</th>
         {% endfor %}
       </tr>
     </thead>
@@ -49,7 +49,7 @@
       <tr class="govuk-table__row">
         <th scope="row" class="govuk-table__header">Early years</th>
         {% for m in measures %}
-          <td class="govuk-table__cell govuk-table__cell--numeric app-performance-table__group-start">{{ m.la }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.la }}</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.region }}</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.national }}</td>
         {% endfor %}

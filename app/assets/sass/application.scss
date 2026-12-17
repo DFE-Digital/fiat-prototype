@@ -841,27 +841,7 @@
   }
 }
 
-// Performance table (Performance data prototype): grouped columns with LA, Regional and National sub columns
-.app-performance-table {
-  @include govuk-font($size: 16);
-
-  .app-performance-table__group {
-    text-align: center;
-    border-left: 1px solid $govuk-border-colour;
-    vertical-align: bottom;
-  }
-
-  .app-performance-table__group-start {
-    border-left: 1px solid $govuk-border-colour;
-    padding-left: govuk-spacing(2);
-  }
-
-  .govuk-table__header,
-  .govuk-table__cell {
-    padding-right: govuk-spacing(2);
-  }
-
-  tbody .govuk-table__header {
-    white-space: nowrap;
-  }
+// Performance table (Performance data prototype): keep the row label on one line
+.app-performance-table tbody .govuk-table__header {
+  white-space: nowrap;
 }
