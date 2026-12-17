@@ -1,0 +1,71 @@
+{% extends "/performance-data/la-schools/layouts/la_layout.njk" %}
+
+{% set pageTitle = "Leeds" %}
+{% set pageHeading = pageTitle %}
+
+{% set primNavActive = "home" %}
+
+{# Set an active state on the appropraite primary nav item #}
+{% set navActive = "performance" %}
+
+{# Set an appropriate page caption #}
+{% set pageCaption = "Local authority" %}
+
+{# Performance figures, 2025/26.
+   National good level of development and expected level come from the
+   Early years foundation stage profile results (Explore education statistics).
+   Every other figure is a placeholder until LA and regional data is added. #}
+{% set measures = [
+  { name: "Good level of development", la: "69.8%", region: "70.6%", national: "72.3%" },
+  { name: "Expected level of development", la: "68.1%", region: "69.2%", national: "70.9%" },
+  { name: "Average number of ELGs per child", la: "14.1", region: "14.3", national: "14.4" },
+  { name: "Number of children", la: "9,410", region: "66,850", national: "597,000" }
+] %}
+
+{% block laContent %}
+
+  <h2 class="govuk-heading-l">
+      Performance
+  </h2>
+
+  <table class="govuk-table app-performance-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">Performance compared with Yorkshire and the Humber and England, 2025/26</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <td class="govuk-table__header" rowspan="2"><span class="govuk-visually-hidden">Phase</span></td>
+        {% for m in measures %}
+          <th scope="colgroup" colspan="3" class="govuk-table__header app-performance-table__group">{{ m.name }}</th>
+        {% endfor %}
+      </tr>
+      <tr class="govuk-table__row">
+        {% for m in measures %}
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric app-performance-table__sub app-performance-table__group-start">LA</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric app-performance-table__sub">Regional</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric app-performance-table__sub">National</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Early years</th>
+        {% for m in measures %}
+          <td class="govuk-table__cell govuk-table__cell--numeric app-performance-table__group-start">{{ m.la }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.region }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.national }}</td>
+        {% endfor %}
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="govuk-body-s">LA is Leeds, regional is Yorkshire and the Humber, and national is England.</p>
+
+  {{ govukInsetText({
+    text: "Prototype data: the national good level of development and expected level figures are from the early years foundation stage profile results for 2025/26. All other figures are placeholders."
+  }) }}
+
+  <hr class="govuk-section-break govuk-section-break--m">
+
+  {# Sources and updates #}
+  {% include "/la-2026/la-mvp/parts/sourcesUpdates.njk" %}
+
+{% endblock %}
