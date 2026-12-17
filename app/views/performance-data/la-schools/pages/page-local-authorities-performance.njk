@@ -29,43 +29,38 @@
   </h2>
 
   {# Table sits in a tabs panel, like the LA maintained schools tables. More phases can be added as tabs. #}
+  {% set rows = [] %}
+  {% for area in [
+    { label: "Leeds average", key: "la" },
+    { label: "Regional average", key: "region" },
+    { label: "National average", key: "national" }
+  ] %}
+    {% set cells = [{ text: area.label }] %}
+    {% for m in measures %}
+      {% set cells = (cells.push({ text: m[area.key], format: "numeric" }), cells) %}
+    {% endfor %}
+    {% set rows = (rows.push(cells), rows) %}
+  {% endfor %}
+
+  {% set head = [{ html: '<span class="govuk-visually-hidden">Area</span>' }] %}
+  {% for m in measures %}
+    {% set head = (head.push({ text: m.name, format: "numeric" }), head) %}
+  {% endfor %}
+
   {% set earlyYearsTable %}
-  <div class="app-table-scroll" role="region" aria-label="Early years performance table, scrolls left and right" tabindex="0">
-  <table class="govuk-table app-performance-table">
-    <caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-2">Early years<span class="govuk-visually-hidden">: Leeds compared with Yorkshire and the Humber and England, 2025/26</span></caption>
-    <thead class="govuk-table__head">
-      <tr class="govuk-table__row">
-        <td class="govuk-table__header" rowspan="2"><span class="govuk-visually-hidden">Phase</span></td>
-        {% for m in measures %}
-          <th scope="colgroup" colspan="3" class="govuk-table__header">{{ m.name }}</th>
-        {% endfor %}
-      </tr>
-      <tr class="govuk-table__row">
-        {% for m in measures %}
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric">LA</th>
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Regional</th>
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric">National</th>
-        {% endfor %}
-      </tr>
-    </thead>
-    <tbody class="govuk-table__body">
-      <tr class="govuk-table__row">
-        <th scope="row" class="govuk-table__header">Early years</th>
-        {% for m in measures %}
-          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.la }}</td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.region }}</td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.national }}</td>
-        {% endfor %}
-      </tr>
-    </tbody>
-  </table>
-  </div>
+    {{ govukTable({
+      caption: "Early Years",
+      captionClasses: "govuk-table__caption--s govuk-!-margin-bottom-2",
+      firstCellIsHeader: true,
+      head: head,
+      rows: rows
+    }) }}
   {% endset %}
 
   {{ govukTabs({
     items: [
       {
-        label: "Early years",
+        label: "Early Years",
         id: "early-years",
         panel: {
           html: earlyYearsTable
@@ -74,7 +69,7 @@
     ]
   }) }}
 
-  <p class="govuk-body-s">LA is Leeds, regional is Yorkshire and the Humber, and national is England.</p>
+  <p class="govuk-body-s">Regional is Yorkshire and the Humber and national is England. Figures are for 2025/26.</p>
 
   {{ govukInsetText({
     text: "Prototype data: the national good level of development and expected level figures are from the early years foundation stage profile results for 2025/26. All other figures are placeholders."
