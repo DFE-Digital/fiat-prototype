@@ -28,8 +28,11 @@
       Performance
   </h2>
 
+  {# Table sits in a tabs panel, like the LA maintained schools tables. More phases can be added as tabs. #}
+  {% set earlyYearsTable %}
+  <div class="app-table-scroll" role="region" aria-label="Early years performance table, scrolls left and right" tabindex="0">
   <table class="govuk-table app-performance-table">
-    <caption class="govuk-visually-hidden">Performance compared with Yorkshire and the Humber and England, 2025/26</caption>
+    <caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-2">Early years<span class="govuk-visually-hidden">: Leeds compared with Yorkshire and the Humber and England, 2025/26</span></caption>
     <thead class="govuk-table__head">
       <tr class="govuk-table__row">
         <td class="govuk-table__header" rowspan="2"><span class="govuk-visually-hidden">Phase</span></td>
@@ -56,6 +59,20 @@
       </tr>
     </tbody>
   </table>
+  </div>
+  {% endset %}
+
+  {{ govukTabs({
+    items: [
+      {
+        label: "Early years",
+        id: "early-years",
+        panel: {
+          html: earlyYearsTable
+        }
+      }
+    ]
+  }) }}
 
   <p class="govuk-body-s">LA is Leeds, regional is Yorkshire and the Humber, and national is England.</p>
 

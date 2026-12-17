@@ -841,7 +841,25 @@
   }
 }
 
-// Performance table (Performance data prototype): keep the row label on one line
-.app-performance-table tbody .govuk-table__header {
-  white-space: nowrap;
+// Performance table (Performance data prototype)
+// The table scrolls left and right inside its panel rather than squashing its columns
+.app-table-scroll {
+  overflow-x: auto;
+  margin-bottom: govuk-spacing(6);
+
+  &:focus {
+    outline: $govuk-focus-width solid $govuk-focus-colour;
+  }
+
+  .govuk-table {
+    margin-bottom: govuk-spacing(2);
+  }
+}
+
+.app-performance-table {
+  .govuk-table__header,
+  .govuk-table__cell {
+    white-space: nowrap;
+    padding-right: govuk-spacing(6);
+  }
 }
